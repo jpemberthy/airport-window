@@ -433,29 +433,19 @@ test('map link waits for assets and fresh data, then opens the registered view',
 });
 
 for (const width of [320, 1440]) {
-  test(`${width}px: regional reports appear on the homepage and outside the runway map`, async ({
+  test(`${width}px: offscreen reports keep the airport illustration and outside count`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: width === 320 ? 740 : 900 });
     await fixtures(page, 'regional');
     await page.goto('/');
-    const region = page.getByRole('region', {
-      name: 'Regional traffic',
-      exact: true,
-    });
-    await expect(region.locator('[data-aircraft="abcdef"]')).toBeVisible();
-    const detail = region.getByRole('button', { name: /Details for/ });
-    await expect(detail).toContainText('ZZZ123');
-    await detail.click();
     await expect(
-      page.getByRole('dialog', { name: 'Flight details' }),
-    ).toContainText('ZZZ123');
-    await page.getByRole('button', { name: 'Close flight details' }).click();
-    expect(
-      await page
-        .locator('body')
-        .evaluate((el) => el.scrollWidth <= window.innerWidth),
-    ).toBe(true);
+      page.getByText(`A quiet moment at ${airport.name}`),
+    ).toBeVisible();
+    await expect(page.locator('.moment-card .flight-scene')).toBeVisible();
+    await expect(
+      page.getByRole('region', { name: 'Regional traffic' }),
+    ).toHaveCount(0);
     if (airport.map) {
       await page.goto('/?mode=tv&view=map');
       const map = page.locator('.living-airspace.is-active');
@@ -463,11 +453,13 @@ for (const width of [320, 1440]) {
         'aria-label',
         /0 aircraft in view, 1 outside view/,
       );
-      await expect(map.locator('[data-aircraft="abcdef"]')).toBeVisible();
+      await expect(map.locator('.harbor-kicker').first()).toContainText(
+        '+1 OUTSIDE VIEW',
+      );
+      await expect(map.locator('.harbor-world')).toBeVisible();
+      await expect(
+        map.getByRole('region', { name: 'Regional traffic' }),
+      ).toHaveCount(0);
     }
-    await page.clock.fastForward(75_000);
-    await expect(page.locator('[data-aircraft="abcdef"]:visible')).toHaveCount(
-      0,
-    );
   });
 }

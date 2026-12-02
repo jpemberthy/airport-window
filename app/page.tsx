@@ -38,7 +38,6 @@ import {
   Wind,
   X,
 } from 'lucide-react';
-import { RegionalTraffic } from '@/components/regional-traffic';
 import { MomentCard } from '@/components/moment-card';
 import { HarborShortcut } from '@/components/harbor-shortcut';
 import { MobileControls, type PhonePanel } from '@/components/mobile-controls';
@@ -600,7 +599,6 @@ export default function Home() {
         : ready
           ? 'Feed unavailable'
           : 'Connecting';
-  const showRegional = !featured && ambientTrafficFresh && active.length > 0;
   const selected =
     selectedRecent?.flight ?? active.find((t) => t.id === selectedId) ?? null;
   const selectedPositionSource = trafficSource(selected?.positionSource);
@@ -959,7 +957,7 @@ export default function Home() {
             {preferenceError && <output>{preferenceError}</output>}
           </section>
           <section
-            className={`flight-grid${showRegional ? ' has-regional' : ''}`}
+            className="flight-grid"
             aria-label="Live airport activity"
             inert={airspaceVisible}
             aria-hidden={airspaceVisible}
@@ -973,28 +971,24 @@ export default function Home() {
               {observer.mode === 'nearby' ? 'Near me' : 'Airport view'}{' '}
               <ChevronDown size={14} />
             </button>
-            {showRegional ? (
-              <RegionalTraffic aircraft={active} onSelect={choose} />
-            ) : (
-              <MomentCard
-                featured={featured}
-                moments={rotationMoments}
-                onCycle={cycleMoment}
-                active={!airspaceVisible && pageVisible && !modalOpen}
-                onSelect={(flight) => choose(flight.id)}
-                weather={currentWeather}
-                atmosphere={atmosphere}
-                status={status}
-                now={now}
-                route={featuredRoute}
-                nearLabel={
-                  featuredNearby
-                    ? `About ${featuredNearby.miles.toFixed(1)} mi ${featuredNearby.direction} of your viewing point`
-                    : null
-                }
-              />
-            )}
-            {presentation && !showRegional && (
+            <MomentCard
+              featured={featured}
+              moments={rotationMoments}
+              onCycle={cycleMoment}
+              active={!airspaceVisible && pageVisible && !modalOpen}
+              onSelect={(flight) => choose(flight.id)}
+              weather={currentWeather}
+              atmosphere={atmosphere}
+              status={status}
+              now={now}
+              route={featuredRoute}
+              nearLabel={
+                featuredNearby
+                  ? `About ${featuredNearby.miles.toFixed(1)} mi ${featuredNearby.direction} of your viewing point`
+                  : null
+              }
+            />
+            {presentation && (
               <div className="tv-globe">
                 <Suspense fallback={null}>
                   <ArcadeGlobe
@@ -1004,27 +998,25 @@ export default function Home() {
                 </Suspense>
               </div>
             )}
-            {!showRegional && (
-              <nav
-                className="phone-only phone-flight-actions"
-                aria-label="Browse flights"
+            <nav
+              className="phone-only phone-flight-actions"
+              aria-label="Browse flights"
+            >
+              <button disabled={!canBrowse} onClick={() => cycleMoment(-1)}>
+                <ArrowLeft size={16} />
+                Previous
+              </button>
+              <button
+                disabled={!featured}
+                onClick={() => featured && choose(featured.flight.id)}
               >
-                <button disabled={!canBrowse} onClick={() => cycleMoment(-1)}>
-                  <ArrowLeft size={16} />
-                  Previous
-                </button>
-                <button
-                  disabled={!featured}
-                  onClick={() => featured && choose(featured.flight.id)}
-                >
-                  Flight details <ArrowUpRight size={16} />
-                </button>
-                <button disabled={!canBrowse} onClick={() => cycleMoment(1)}>
-                  Next
-                  <ArrowRight size={16} />
-                </button>
-              </nav>
-            )}
+                Flight details <ArrowUpRight size={16} />
+              </button>
+              <button disabled={!canBrowse} onClick={() => cycleMoment(1)}>
+                Next
+                <ArrowRight size={16} />
+              </button>
+            </nav>
           </section>
           <div className="phone-only phone-footnotes">
             {observer.mode === 'nearby' && !nearby.length && (
