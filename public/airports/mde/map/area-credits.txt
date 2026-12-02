@@ -10,4 +10,4 @@ Land cover
 Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221
 Creative Commons Attribution 4.0 International. https://creativecommons.org/licenses/by/4.0/
 
-Airport Window reprojects these sources into the airport illustration's ground coordinates and applies hillshading, day and night palettes and illustrative urban lighting. The flight feed is a separate live layer.
+Airport Window reprojected these sources and shaded the relief to create a geographic guide. The day and night illustrations were painted from that guide using the built-in image generator. Buildings, roads, vegetation and lighting are stylized. Aircraft are drawn separately from live position reports.

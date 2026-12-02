@@ -1,4 +1,4 @@
-"""Render the two MDE area maps offline after caching the public source GeoTIFFs."""
+"""Render the square geographic guide for the illustrated MDE valley map."""
 import json
 import math
 import subprocess
@@ -97,12 +97,7 @@ for code, color in palette.items():
 if not set(np.unique(land)).issubset(palette):
     raise ValueError('Unknown land-cover class')
 day = colors[land] * (1 + light[:, :, None])
-night = day * np.array([.23, .32, .48]) + [3, 6, 17]
-# City lights follow the observed built-up mask, without inventing flight targets.
-urban = (land == 50).astype('float32')
-lights = (.45 * gaussian_filter(urban, 2.5) + .55 * urban) * (1 + .3 * light)
-night += lights[:, :, None] * [102, 67, 29]
-for name, rgb in [('day', day), ('night', night)]:
-    dest = root / 'public' / area[name].lstrip('/')
-    Image.fromarray(np.uint8(np.clip(rgb, 0, 255))).save(dest, quality=87, method=6)
-    print(dest, flush=True)
+dest = cache / 'area-guide.png'
+guide = Image.fromarray(np.uint8(np.clip(day, 0, 255)))
+guide.resize((1120, 1120), Image.Resampling.LANCZOS).save(dest)
+print(dest, flush=True)

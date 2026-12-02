@@ -21,8 +21,8 @@ export const mdeMap: AirportMap = {
   overview: {
     width: 88000,
     height: 88000,
-    day: '/airports/mde/map/area-day.webp',
-    night: '/airports/mde/map/area-night.webp',
+    day: '/airports/mde/map/valley-day.webp',
+    night: '/airports/mde/map/valley-night.webp',
     places: [
       {
         label: 'MDE · Rionegro',
