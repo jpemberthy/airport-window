@@ -114,6 +114,7 @@
       max(16px, env(safe-area-inset-left, 0px));
   }
   .observatory .flight-grid {
+    --phone-art-height: clamp(176px, min(66vw, 32svh), 280px);
     position: relative;
     inset: auto;
     display: block;
@@ -127,7 +128,7 @@
     position: absolute;
     z-index: 4;
     left: 12px;
-    top: 12px;
+    top: calc(var(--phone-art-height) - 56px);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -156,13 +157,17 @@
   .observatory .moment-card .card-artwork {
     position: relative;
     inset: auto;
-    height: clamp(176px, min(66vw, 32svh), 280px);
+    height: var(--phone-art-height);
     min-height: 0;
     border-bottom: 1px solid var(--phone-border);
   }
+  .observatory:not(.presentation-mode) .scene-approach {
+    --art-x: 30%;
+  }
   .observatory .art-topline {
     display: flex;
-    top: 12px;
+    top: auto;
+    bottom: 12px;
     left: 14px;
     right: 14px;
     justify-content: flex-end;

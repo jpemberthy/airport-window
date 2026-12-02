@@ -2,7 +2,7 @@
 
 You own the fork, deployment, ongoing fixes and provider accounts. This guide is the handoff; the original author does not operate installations for other airports.
 
-**Using a coding agent?** Paste the [another-airport prompt in the README](README.md#easiest-hand-it-to-your-coding-agent). It points the agent to [AGENTS.md](AGENTS.md) and this guide. You only need to supply the airport name/code; the agent can work through the technical steps below.
+**Using a coding agent?** Paste the [another-airport prompt in the README](README.md#start-with-your-agent). It points the agent to [AGENTS.md](AGENTS.md) and this guide. You only need to supply the airport name/code; the agent can work through the technical steps below.
 
 ## 1. Copy a pack
 
@@ -31,6 +31,8 @@ scenes: {
 ```
 
 Use 1672×941 WebP images with matching geometry in each day/night pair. Keep weather out of the source art, and leave room for the foreground information. Prompts and the production workflow are in [ARTWORK.md](docs/ARTWORK.md). Don't label AEP scenery as a different airport.
+
+Before accepting the images, follow the [aircraft/runway geometry checklist](docs/SCENE-GEOMETRY.md). Check heading, wheel contact, shadows and day/night alignment visually; the automated asset checks cannot validate those.
 
 ## 3. Select it and check it
 

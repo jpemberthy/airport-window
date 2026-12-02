@@ -1,0 +1,309 @@
+{
+  "date": "2026-11-19",
+  "tool": "built-in image_gen",
+  "purpose": "MDE flight-scene geometry correction and consistent LoganWatch neon pixel-art style across all five day/night pairs.",
+  "construction": {
+    "camera": "Fixed side-on view, aircraft moving left to right along horizontal pavement.",
+    "geometryBlueprint": {
+      "input": "public/airports/mde/takeoff-day.webp",
+      "output": ".context/mde-climb-fix/climb-v2-day.png",
+      "prompt": "Use case: precise-object-edit.\nAsset: MDE / SKRG CLIMB daytime illustration for the Airport Window app, ONE opaque edge-to-edge 1672×941 landscape image.\nInput image 1 is the EDIT TARGET: the existing corrected MDE TAKEOFF daytime scene. This is our precise camera and background blueprint. Make its next flight phase, CLIMB.\nPreserve the EXACT camera, crop, horizontal runway edges and centerline, airport terminal and tower, trees, hills, rural houses, foreground, sky, palette, crisp detailed pixel-art texture and background scale. Keep the fixed side-on spotter view. Do not rotate the runway, move the horizon, redesign the setting or change the viewpoint.\nChange only the aircraft and its shadow. Same unbranded white/cyan/purple twin-engine passenger jet, traveling LEFT TO RIGHT along the runway axis, exact side profile with one near-side engine visible. No yaw toward the viewer, no symmetrical front view of two engine intakes, no banking. Raise the aircraft into the open sky, with the bottom of its fuselage around y=345 and nose around y=170, a modest 12-degree nose-up pitch. Keep its length approximately 800–850 pixels and fully inside the frame, horizontally from about x=580 to x=1430. Wings, tail and nose must remain visible with generous margins. All landing gear fully RETRACTED, gear doors closed, no wheels visible. The plane continues the same straight departure path as takeoff rather than crossing the runway. Remove the old aircraft entirely and naturally restore whatever scenery it occupied. Remove the crisp near-ground shadow; any remaining pavement shadow must be extremely faint and diffuse for this height. No tire smoke.\nPreserve the original's beautiful green Rionegro plateau, mountain layers, low curved-roof terminal and quiet dark foreground. Dry matte pavement. Clear bright daylight. No added clouds, weather, sun, moon, stars, text, numerals, logos, guides, annotations, UI or borders. ONE finished illustration, not a grid or diagram."
+    },
+    "styleClimbPair": [
+      {
+        "id": "climb-day",
+        "source": ".context/mde-climb-fix/neon/climb-style-day.png",
+        "inputs": [
+          {
+            "role": "camera/geometry edit target",
+            "path": ".context/mde-climb-fix/climb-v2-day.png"
+          },
+          {
+            "role": "LoganWatch daytime style reference",
+            "path": "public/art/climb-day.webp"
+          },
+          {
+            "role": "LoganWatch neon palette reference",
+            "path": "public/art/departure-arcade.webp"
+          }
+        ],
+        "prompt": "Use case: style-transfer.\nAsset: MDE CLIMB day, one opaque 1672×941 wide illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint: MDE's corrected side-on climb over a horizontal runway on the Rionegro plateau. Input images 2 and 3 are the actual LoganWatch DAY and NEON NIGHT illustrations, STYLE references only.\nPrimary request: render image 1 in the SAME PIXEL NEON ART as LoganWatch. It should look like an asset drawn by the same pixel artist as images 2–3, not a smooth anime painting. Match their conspicuous square pixel clusters, stepped stair-edge contours, sparse ordered dithering, deliberate limited color ramps, small hard-edged window pixels, saturated cyan blue highlights, hot-pink/magenta trim, deep navy/indigo shadows and arcade sprite construction. Every aircraft edge, wing, roof, mountain and tree must be built from crisp visibly chunky pixels at the same apparent pixel size as LoganWatch. No thin smooth black outline, anti-aliased curves, painterly foliage, photographic detail, blur or soft gradients.\nIt is DAYTIME: use the bright blue/white/cyan day palette from image 2, with restrained magenta accents from the reference. Recolor the generic plane to LoganWatch-style white upper fuselage, cyan lower fuselage/engines and hot-pink stripe and tail detail; NO letters or airline logos.\nGeometry invariants from image 1: fixed camera, exactly horizontal runway with parallel edges, correct side-profile aircraft moving left to right above the runway, nose-up climb attitude, landing gear fully retracted. Preserve the size and position of the whole aircraft, all background contours and layout, curved-roof terminal, tower, trees, green mountain plateau and rural roofs. Keep every part of the aircraft fully in frame. Change the RENDERING STYLE, not the geometry.\nMDE is inland in the Andes: keep green hills and houses, do not copy Boston's water, city skyline or bridges. Keep dry matte runway, quiet dark lower-left vegetation, clear EMPTY sky because the app supplies weather. No added clouds, stars, moon, sun, mist, rain, wet reflections, text, numbers, UI or borders. ONE finished image, no panels or comparison sheet.",
+        "sourceDimensions": {
+          "width": 1671,
+          "height": 941
+        },
+        "sourceSha256": "014a7943c88039c0913933750da524e41c99b2b05f1a9c3092025d2dacfbc5ef"
+      },
+      {
+        "id": "climb-night",
+        "source": ".context/mde-climb-fix/neon/climb-style-night.png",
+        "inputs": [
+          {
+            "role": "edit target",
+            "path": ".context/mde-climb-fix/neon/climb-style-day.png",
+            "deliveredEquivalent": "public/airports/mde/neon/climb-day.webp"
+          },
+          {
+            "role": "night palette reference",
+            "path": "public/art/departure-arcade.webp"
+          }
+        ],
+        "prompt": "Use case: lighting-weather.\nAsset: one opaque 1672×941 MDE CLIMB night companion in the same neon pixel art as LoganWatch.\nImage 1 is the EDIT TARGET: the newly corrected PIXEL-ART MDE daytime climb. Image 2 is a STYLE AND NIGHT PALETTE reference from the actual LoganWatch app; do not copy its geometry or scenery.\nChange ONLY illumination and color palette of image 1. Match image 2's saturated deep navy/indigo nighttime, electric cyan and vivid magenta aircraft highlights, warm amber terminal windows, cyan/magenta/amber airport lamps and strong arcade atmosphere. Keep the source's large crisp square pixels and stepped contours, hard pixel clusters and limited color ramps. No smoothing, vector edges, thin ink outlines or painterly texture.\nMaintain EXACTLY the same frame, camera, airplane silhouette/position/scale/pitch, side-profile direction toward the right along the horizontal runway, fully retracted landing gear, every building contour, tree, mountain ridge, rural house, runway edge and centerline. This must form a pixel-aligned day/night crossfade. Do not move, add, remove or redraw any object. The plane should have modeled dark blue surfaces with selective cyan/pink highlights like LoganWatch, not a uniform white glowing silhouette.\nKeep the Rionegro high green plateau setting, no Boston skyline, harbor, water or bridges. Runway stays DRY MATTE with small localized lamp halos only: NO puddles, wet reflection streaks or mirror gloss. Keep a clear empty deep indigo sky, no added clouds, stars, moon, sun, rain, fog, text, logos, interface, annotations or border. Preserve the dark quiet lower-left foreground. ONE finished illustration, not a grid.",
+        "sourceDimensions": {
+          "width": 1672,
+          "height": 941
+        },
+        "sourceSha256": "3f4b169bbec9e3482256723020496583a1ef68670d6b014d5d790abced4b9512"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "approach-day",
+      "output": "public/airports/mde/neon/approach-day.webp",
+      "source": ".context/mde-climb-fix/neon/approach-day.png",
+      "inputs": [
+        {
+          "role": "edit target and fixed-camera blueprint",
+          "path": "public/airports/mde/neon/landing-day.webp",
+          "note": "Generation used the uncompressed source PNG of this delivered artwork."
+        }
+      ],
+      "prompt": "Use case: precise-object-edit. One opaque 1672×941 MDE daytime illustration in the exact pixel-neon style of the input. Input image 1 is the EDIT TARGET: the approved MDE LANDING image, our exact background/camera and aircraft reference. Keep the same crisp square pixel clusters, stepped outlines, white/cyan/hot-magenta livery, saturated arcade palette, daytime lighting and dark quiet foreground. Keep the exact frame, horizontal pavement, background terminal/tower, mountain contours, trees, roofs and relative scale. No smooth outlines or painterly textures. Side profile moving LEFT TO RIGHT only, the aircraft's horizontal ground track follows the pavement axis. Entire jet inside frame, approximately same horizontal footprint x=580..1480. Change only what is specified for the phase; remove all touchdown smoke and restore naturally all areas vacated by the original plane. Clear EMPTY blue sky, dry matte pavement, no clouds, weather, sun, stars, moon, text, logos, UI, border or guide lines. One finished image.\nAPPROACH: aircraft airborne on final approach over the runway, with gear fully extended, fuselage almost level and 2 degrees nose-up, same scale and side-on heading. Raise the whole aircraft so main wheels are around y=450, well clear of the runway at y=635. No tire contact, no smoke, no yaw/banking. Small soft diffuse shadow on runway below its path, not attached to wheels. Preserve every background object and the runway's horizontal white centerline.",
+      "sourceDimensions": {
+        "width": 1670,
+        "height": 942
+      },
+      "sourceSha256": "71291fe648e5299c0efdd2f82a3e8014abe9837fd70426f1a9f20d60061a528d",
+      "sha256": "0e8b308c6695de54e0c21f1152a9b44d6164e119d06cc5b00662c2e1afaea69f",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "approach-night",
+      "output": "public/airports/mde/neon/approach-night.webp",
+      "source": ".context/mde-climb-fix/neon/approach-night.png",
+      "inputs": [
+        {
+          "role": "edit target",
+          "path": ".context/mde-climb-fix/neon/approach-day.png",
+          "deliveredEquivalent": "public/airports/mde/neon/approach-day.webp"
+        },
+        {
+          "role": "night palette reference",
+          "path": ".context/mde-climb-fix/neon/climb-style-night.png"
+        }
+      ],
+      "prompt": "Use case: lighting-weather. Create ONE opaque 1672×941 MDE flight-scene NIGHT companion.\nImage 1 is the EDIT TARGET, the exact daytime phase artwork. Image 2 is the accepted MDE CLIMB NIGHT, a night color/lighting/style reference ONLY. Copy its neon pixel palette, not its aircraft pose.\nChange illumination and color ONLY to the same deep navy/indigo night, cyan and hot-magenta aircraft highlights, warm cabin/terminal windows, and cyan/amber/magenta airport lamps as image 2. Keep the chunky square pixels and stepped contours crisp. No smoothing.\nPreserve EXACTLY image 1's camera, frame, aircraft silhouette, size, position, side-profile heading toward right, pitch, landing-gear position, wheel contact or clearance, runway/taxiway markings, every background contour, tree, hill, house, tower and terminal. The day/night pair must crossfade with no moving objects. Do not add, remove or redraw anything. Match the day image's existing shadow/contact state. Keep Rionegro scenery, no city or water. Night pavement is DRY MATTE: no puddles, wet reflections or glowing streaks. Sky clear and empty, no clouds, moon, stars, rain, fog, text, logos, borders, interface or guide overlays.\nPhase: APPROACH. All landing gear remains extended and the aircraft airborne with the original wheel clearance. No smoke.",
+      "sourceDimensions": {
+        "width": 1670,
+        "height": 942
+      },
+      "sourceSha256": "26cc009e54742365f641eafddbf51162557ff44da21906ecfbeecf9e4d80d5a9",
+      "sha256": "3be6e4f1b29ddc77992011242ccdae2673fa06144301781d730d89b15167fd06",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "landing-day",
+      "output": "public/airports/mde/neon/landing-day.webp",
+      "source": ".context/mde-climb-fix/neon/landing-day.png",
+      "inputs": [
+        {
+          "role": "fixed-camera geometry and style edit target",
+          "path": ".context/mde-climb-fix/neon/climb-style-day.png"
+        }
+      ],
+      "prompt": "Use case: precise-object-edit.\nOne opaque 1672×941 pixel-neon illustration for MDE LANDING in the Airport Window app.\nInput image 1 is the EDIT TARGET: the accepted MDE pixel-neon CLIMB scene. This fixes the complete camera, background, crisp square pixel size, arcade palette and aircraft identity. Retain EXACTLY the background geometry, horizon, horizontal runway, terminal, tower, trees, houses, hills and framing. Keep the same pixelated outlines, cyan/white/hot-magenta aircraft livery and daylight colors. No smoothing or thin inked outlines.\nChange only the aircraft, its contact shadow and a very small tire-smoke puff. Move the airplane DOWN onto the runway for the landing touchdown moment. Keep approximately its same horizontal footprint x=590..1480, exact SIDE PROFILE traveling left to right, horizontally aligned with the runway axis, no yaw toward viewer. Reduce pitch to a mild 3–4 degrees nose up. Extend anatomically correct landing gear; the main tires must TOUCH the horizontal pavement plane near y=609, NOT grass. Nose wheel slightly above pavement. Show the near-side main gear with coherent foreshortening; do not add extra engines or wings. Small low pixel-art tire smoke trailing left from main tires, short contact shadow directly at wheels, dry pavement. Remove the old airborne aircraft and restore the sky and hills it occupied.\nKeep all of the aircraft in frame and preserve its white/cyan/magenta arcade identity. The runway has visible white dashed centerline and straight parallel horizontal edges. Warm runway lamps, terminal lights and beautiful green Andean plateau; no water, skyline or bridge. Keep clear EMPTY blue sky, dark quiet foreground. No clouds, sun, stars, fog, rain, wet reflections, text, logos, interface, borders or diagram overlays. One finished image.",
+      "sourceDimensions": {
+        "width": 1670,
+        "height": 941
+      },
+      "sourceSha256": "ddd7698d6e58f8368c10771a45da98acd3ac1196566a12243399031d09286102",
+      "sha256": "6b30f9ca74d121e9dc2154481b63326bb44ef3810b889f026146712cf70607ad",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "landing-night",
+      "output": "public/airports/mde/neon/landing-night.webp",
+      "source": ".context/mde-climb-fix/neon/landing-night.png",
+      "inputs": [
+        {
+          "role": "edit target",
+          "path": ".context/mde-climb-fix/neon/landing-day.png",
+          "deliveredEquivalent": "public/airports/mde/neon/landing-day.webp"
+        },
+        {
+          "role": "night palette reference",
+          "path": ".context/mde-climb-fix/neon/climb-style-night.png"
+        }
+      ],
+      "prompt": "Use case: lighting-weather. Create ONE opaque 1672×941 MDE flight-scene NIGHT companion.\nImage 1 is the EDIT TARGET, the exact daytime phase artwork. Image 2 is the accepted MDE CLIMB NIGHT, a night color/lighting/style reference ONLY. Copy its neon pixel palette, not its aircraft pose.\nChange illumination and color ONLY to the same deep navy/indigo night, cyan and hot-magenta aircraft highlights, warm cabin/terminal windows, and cyan/amber/magenta airport lamps as image 2. Keep the chunky square pixels and stepped contours crisp. No smoothing.\nPreserve EXACTLY image 1's camera, frame, aircraft silhouette, size, position, side-profile heading toward right, pitch, landing-gear position, wheel contact or clearance, runway/taxiway markings, every background contour, tree, hill, house, tower and terminal. The day/night pair must crossfade with no moving objects. Do not add, remove or redraw anything. Match the day image's existing shadow/contact state. Keep Rionegro scenery, no city or water. Night pavement is DRY MATTE: no puddles, wet reflections or glowing streaks. Sky clear and empty, no clouds, moon, stars, rain, fog, text, logos, borders, interface or guide overlays.\nPhase: LANDING. Main wheels remain touching the pavement with the existing small tire-smoke puff; nose wheel just clear.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sourceSha256": "1a3c442f17a10ea90bf0ae77f19056f14ce3df9c400fa44b02a704c1417bdaa1",
+      "sha256": "24727bed97b1b62a022035a6643fa0d7190f196af0d446683c7f7d76e2244574",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "taxi-day",
+      "output": "public/airports/mde/neon/taxi-day.webp",
+      "source": ".context/mde-climb-fix/neon/taxi-day.png",
+      "inputs": [
+        {
+          "role": "edit target and fixed-camera blueprint",
+          "path": "public/airports/mde/neon/landing-day.webp",
+          "note": "Generation used the uncompressed source PNG of this delivered artwork."
+        }
+      ],
+      "prompt": "Use case: precise-object-edit. One opaque 1672×941 MDE daytime illustration in the exact pixel-neon style of the input. Input image 1 is the EDIT TARGET: the approved MDE LANDING image, our exact background/camera and aircraft reference. Keep the same crisp square pixel clusters, stepped outlines, white/cyan/hot-magenta livery, saturated arcade palette, daytime lighting and dark quiet foreground. Keep the exact frame, horizontal pavement, background terminal/tower, mountain contours, trees, roofs and relative scale. No smooth outlines or painterly textures. Side profile moving LEFT TO RIGHT only, the aircraft's horizontal ground track follows the pavement axis. Entire jet inside frame, approximately same horizontal footprint x=580..1480. Change only what is specified for the phase; remove all touchdown smoke and restore naturally all areas vacated by the original plane. Clear EMPTY blue sky, dry matte pavement, no clouds, weather, sun, stars, moon, text, logos, UI, border or guide lines. One finished image.\nTAXI: level the fuselage to 0 degrees and set ALL landing gear, both main and nose wheels, firmly on the SAME pavement plane near y=630. Same side-on aircraft heading from left to right. No airborne wheels, pitch or smoke. Contact shadow attached to the tires. For this phase only, this foreground strip is the parallel TAXIWAY: replace all white runway dashed markings with one thin YELLOW taxiway centerline running horizontally along the pavement in the same direction as the airplane. No runway thresholds or white runway markings. Keep the camera, pavement edges, background and airport setting in their exact positions. Show a physically coherent gear arrangement and both main and nose wheels contacting the pavement.",
+      "sourceDimensions": {
+        "width": 1670,
+        "height": 942
+      },
+      "sourceSha256": "bbefc4df91b3047800aab1cf2c93ec80980422e93d21aa6b4e24ae2d81235594",
+      "sha256": "e2c03818474e176e767a959fe1b45efdb1fa796889c9fda4153dcb07ae483516",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "taxi-night",
+      "output": "public/airports/mde/neon/taxi-night.webp",
+      "source": ".context/mde-climb-fix/neon/taxi-night.png",
+      "inputs": [
+        {
+          "role": "edit target",
+          "path": ".context/mde-climb-fix/neon/taxi-day.png",
+          "deliveredEquivalent": "public/airports/mde/neon/taxi-day.webp"
+        },
+        {
+          "role": "night palette reference",
+          "path": ".context/mde-climb-fix/neon/climb-style-night.png"
+        }
+      ],
+      "prompt": "Use case: lighting-weather. Create ONE opaque 1672×941 MDE flight-scene NIGHT companion.\nImage 1 is the EDIT TARGET, the exact daytime phase artwork. Image 2 is the accepted MDE CLIMB NIGHT, a night color/lighting/style reference ONLY. Copy its neon pixel palette, not its aircraft pose.\nChange illumination and color ONLY to the same deep navy/indigo night, cyan and hot-magenta aircraft highlights, warm cabin/terminal windows, and cyan/amber/magenta airport lamps as image 2. Keep the chunky square pixels and stepped contours crisp. No smoothing.\nPreserve EXACTLY image 1's camera, frame, aircraft silhouette, size, position, side-profile heading toward right, pitch, landing-gear position, wheel contact or clearance, runway/taxiway markings, every background contour, tree, hill, house, tower and terminal. The day/night pair must crossfade with no moving objects. Do not add, remove or redraw anything. Match the day image's existing shadow/contact state. Keep Rionegro scenery, no city or water. Night pavement is DRY MATTE: no puddles, wet reflections or glowing streaks. Sky clear and empty, no clouds, moon, stars, rain, fog, text, logos, borders, interface or guide overlays.\nPhase: TAXI. Preserve the fuselage perfectly LEVEL and ALL main and nose wheels firmly contacting the SAME pavement plane. No smoke and no airborne wheels. Keep the existing thin horizontal YELLOW taxiway centerline; do not add white runway dashes.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sourceSha256": "d0b692e1153bfae95644bf3cebb7e41e5e297edd09bead2cf06c9e9c9975b9ed",
+      "sha256": "a7e485be18003c80f713192ef7e2c8f687ef024bb75d75224adab076443f6817",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "takeoff-day",
+      "output": "public/airports/mde/neon/takeoff-day.webp",
+      "source": ".context/mde-climb-fix/neon/takeoff-day.png",
+      "inputs": [
+        {
+          "role": "edit target and fixed-camera blueprint",
+          "path": "public/airports/mde/neon/landing-day.webp",
+          "note": "Generation used the uncompressed source PNG of this delivered artwork."
+        }
+      ],
+      "prompt": "Use case: precise-object-edit. One opaque 1672×941 MDE daytime illustration in the exact pixel-neon style of the input. Input image 1 is the EDIT TARGET: the approved MDE LANDING image, our exact background/camera and aircraft reference. Keep the same crisp square pixel clusters, stepped outlines, white/cyan/hot-magenta livery, saturated arcade palette, daytime lighting and dark quiet foreground. Keep the exact frame, horizontal pavement, background terminal/tower, mountain contours, trees, roofs and relative scale. No smooth outlines or painterly textures. Side profile moving LEFT TO RIGHT only, the aircraft's horizontal ground track follows the pavement axis. Entire jet inside frame, approximately same horizontal footprint x=580..1480. Change only what is specified for the phase; remove all touchdown smoke and restore naturally all areas vacated by the original plane. Clear EMPTY blue sky, dry matte pavement, no clouds, weather, sun, stars, moon, text, logos, UI, border or guide lines. One finished image.\nTAKEOFF: aircraft has just lifted off. Increase nose-up pitch to 10–12 degrees and lift it until the main wheels are 50–65 pixels above their previous contact line near y=635. Gear still fully extended and all wheels visibly airborne, with nose higher than tail. Maintain exact side-on yaw, no pointing toward viewer or crossing runway. A modest detached shadow remains below on the runway. Preserve the background and horizontal white runway centerline exactly.",
+      "sourceDimensions": {
+        "width": 1670,
+        "height": 942
+      },
+      "sourceSha256": "1637841de021b9acb83aa9dcc279d15e7a4d80050866ccafb934da1880705b2b",
+      "sha256": "3d636d1b43fc1c5ac8632d9e9a58267dcb63c622d3a5ed6fdfa6c9ff1a306491",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "takeoff-night",
+      "output": "public/airports/mde/neon/takeoff-night.webp",
+      "source": ".context/mde-climb-fix/neon/takeoff-night.png",
+      "inputs": [
+        {
+          "role": "edit target",
+          "path": ".context/mde-climb-fix/neon/takeoff-day.png",
+          "deliveredEquivalent": "public/airports/mde/neon/takeoff-day.webp"
+        },
+        {
+          "role": "night palette reference",
+          "path": ".context/mde-climb-fix/neon/climb-style-night.png"
+        }
+      ],
+      "prompt": "Use case: lighting-weather. Create ONE opaque 1672×941 MDE flight-scene NIGHT companion.\nImage 1 is the EDIT TARGET, the exact daytime phase artwork. Image 2 is the accepted MDE CLIMB NIGHT, a night color/lighting/style reference ONLY. Copy its neon pixel palette, not its aircraft pose.\nChange illumination and color ONLY to the same deep navy/indigo night, cyan and hot-magenta aircraft highlights, warm cabin/terminal windows, and cyan/amber/magenta airport lamps as image 2. Keep the chunky square pixels and stepped contours crisp. No smoothing.\nPreserve EXACTLY image 1's camera, frame, aircraft silhouette, size, position, side-profile heading toward right, pitch, landing-gear position, wheel contact or clearance, runway/taxiway markings, every background contour, tree, hill, house, tower and terminal. The day/night pair must crossfade with no moving objects. Do not add, remove or redraw anything. Match the day image's existing shadow/contact state. Keep Rionegro scenery, no city or water. Night pavement is DRY MATTE: no puddles, wet reflections or glowing streaks. Sky clear and empty, no clouds, moon, stars, rain, fog, text, logos, borders, interface or guide overlays.\nPhase: TAKEOFF. Keep the exact upward pitch and extended landing gear, with all wheels visibly airborne and the shadow detached below. No tire smoke. Keep white dashed runway centerline horizontal.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sourceSha256": "fa9c1632ad1ca949b9169f85b094a849678aca92faf6c7897af70c3455b24da5",
+      "sha256": "b78fb8ccb77ad906f8189d3fd40304f454d3b46cf6863dde5d9cd8b3d4f4a263",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "climb-day",
+      "output": "public/airports/mde/neon/climb-day.webp",
+      "source": ".context/mde-climb-fix/neon/climb-day.png",
+      "inputs": [
+        {
+          "role": "edit target",
+          "path": ".context/mde-climb-fix/neon/climb-style-day.png"
+        }
+      ],
+      "prompt": "Use case: precise-object-edit.\nONE opaque 1672×941 image. Input image 1 is the EDIT TARGET: final MDE neon pixel-art CLIMB DAY.\nMake a small composition correction so the upper-right UI badge will not cover the airplane cockpit on a phone.\nChange ONLY the aircraft size and position: scale the complete aircraft uniformly to 93 percent of its current size, around its center, then move the complete aircraft 65 pixels DOWN and 20 pixels LEFT. Keep its same side-profile left-to-right direction, nose-up climb attitude, proportions, retracted landing gear, wings and crisp square pixel-neon rendering. Preserve white/cyan/magenta colors. Keep the whole aircraft visible with generous margins. Its target bounds are approximately x=610..1435, y=200..390. NO original-plane ghosting. Naturally restore the sky and mountain pixels uncovered by moving it.\nPreserve EXACTLY the background, camera, horizontal runway, centerline, terminal, tower, tree, hills, houses, foreground, lighting and every other object. Do not restyle or redesign anything. Empty clear blue sky, dry pavement, no added smoke, clouds, stars, sun, weather, text, labels, logos or UI. This is still CLIMB, gear fully retracted and well above the runway.",
+      "sourceDimensions": {
+        "width": 1671,
+        "height": 941
+      },
+      "sourceSha256": "f46415d8f9900d87dd5260f9de9da61ba8795105adb374243179de4b29276d24",
+      "sha256": "3f971f32b09070d3562d31fcb0f0e2dd63136973423cdf12b8f98725df674f83",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    },
+    {
+      "id": "climb-night",
+      "output": "public/airports/mde/neon/climb-night.webp",
+      "source": ".context/mde-climb-fix/neon/climb-night.png",
+      "inputs": [
+        {
+          "role": "edit target",
+          "path": ".context/mde-climb-fix/neon/climb-day.png"
+        },
+        {
+          "role": "night palette reference",
+          "path": ".context/mde-climb-fix/neon/climb-style-night.png"
+        }
+      ],
+      "prompt": "Use case: lighting-weather. Create ONE opaque 1672×941 MDE flight-scene NIGHT companion.\nImage 1 is the EDIT TARGET, the exact daytime phase artwork. Image 2 is the accepted MDE CLIMB NIGHT, a night color/lighting/style reference ONLY. Copy its neon pixel palette, not its aircraft pose.\nChange illumination and color ONLY to the same deep navy/indigo night, cyan and hot-magenta aircraft highlights, warm cabin/terminal windows, and cyan/amber/magenta airport lamps as image 2. Keep the chunky square pixels and stepped contours crisp. No smoothing.\nPreserve EXACTLY image 1's camera, frame, aircraft silhouette, size, position, side-profile heading toward right, pitch, landing-gear position, wheel contact or clearance, runway/taxiway markings, every background contour, tree, hill, house, tower and terminal. The day/night pair must crossfade with no moving objects. Do not add, remove or redraw anything. Match the day image's existing shadow/contact state. Keep Rionegro scenery, no city or water. Night pavement is DRY MATTE: no puddles, wet reflections or glowing streaks. Sky clear and empty, no clouds, moon, stars, rain, fog, text, logos, borders, interface or guide overlays.\nPhase: CLIMB. Preserve the smaller, lowered aircraft of image 1 EXACTLY: it was positioned to clear the top UI badges on phones. Keep its fully retracted landing gear and nose-up side-profile attitude. Do not restore the larger/higher aircraft from image 2. Use image 2 for nighttime palette ONLY.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sourceSha256": "583bc493c8375cc5d9929eb1d012b5c2bd0203c4d14db666404b534f56406559",
+      "sha256": "3652f7375f98a046234c625a63083e4c1c23b3df210a074ccf70f1d89230bf50",
+      "deliveryDimensions": {
+        "width": 1672,
+        "height": 941
+      }
+    }
+  ]
+}

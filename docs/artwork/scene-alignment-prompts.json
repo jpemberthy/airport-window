@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-18",
+  "method": "Built-in image_gen tool; no application API key or runtime generation",
+  "dimensions": {
+    "width": 1672,
+    "height": 941
+  },
+  "delivery": "cwebp -q 90 -resize 1672 941 source.png -o output.webp",
+  "assets": [
+    {
+      "id": "aep-approach-day",
+      "output": "public/airports/aep/approach-day.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/aep/landing-day.webp"
+      },
+      "prompt": "Use case: precise-object-edit. Input image 1 is the EDIT TARGET: the approved AEP side-on LANDING scene. Create its APPROACH daytime companion, ONE opaque 1672×941 image.\nKeep EXACTLY the same camera, framing, runway geometry, horizontal long runway edges, runway centerline, terminal, landscape, trees, foreground, sky, palette, crisp pixel-art texture and scale. This is the same airport view. Only change the jet's height/pitch/contact state and its pavement shadow, and remove ALL tire smoke.\nAircraft remains in a strict SIDE PROFILE, moving LEFT TO RIGHT, nose pointing right. NO yaw toward the viewer, no three-quarter/front view. Its ground track remains parallel to the horizontal runway centerline. Retain the same generic white passenger jet, cyan/purple markings, body proportions, engine/wing/gear anatomy. Aircraft entirely inside frame.\nAPPROACH: move the jet upward so the main wheels are around y=420, about 150 image pixels above their landing contact line, at the same horizontal position and scale. Gear fully extended, fuselage almost level with a subtle 2-degree nose-up attitude. It is descending along the runway approach path, not banking or crossing the runway. No wheel contact, no smoke. A faint diffuse dry-pavement shadow directly below, coherent with the original lighting. Preserve all background pixels outside the vacated/new aircraft and shadow regions.\nKeep pavement DRY and matte. No added clouds, weather, sunlight disk, text, numerals, logos, borders or UI. Maintain quiet lower-left foreground for the application's text.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "7691b709d0a7c4737634e45251d265e8fbfe825ccde86ea7f849f7eee7a4dd0c"
+    },
+    {
+      "id": "aep-approach-night",
+      "output": "public/airports/aep/approach-night.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/aep/approach-day.webp"
+      },
+      "prompt": "Use case: lighting-weather. Input image 1 is the EDIT TARGET: the corrected AEP APPROACH daytime scene. Create its matching NIGHT companion, ONE opaque 1672×941 image.\nChange illumination and color grading ONLY: deep indigo clear night, softly lit terminal windows, small warm runway lights and restrained cool illumination on the white/cyan/purple jet. Preserve EXACT camera, crop, every aircraft and background contour, aircraft side-profile direction, pitch, height above runway, size, position, gear, wings, pavement shadow position, runway edges, centerline, every building, tree and landscape. The plane remains airborne, moving LEFT TO RIGHT parallel to the runway, no tire smoke. No movement or redrawing: this must crossfade cleanly with the day image.\nPavement is DRY MATTE asphalt, NOT wet: no puddles, mirror gloss, long light reflections, rain sheen or glowing streaks. Allow only small localized pools at lamps. Preserve natural water reflections only in existing river water. Keep the aircraft readable without a neon outline. Retain crisp detailed pixel art and dark quiet lower-left foreground. Empty clear sky, no stars, moon, clouds, fog, rain, text, logos or UI.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "f03e7a3d4debc6d82c029a1f17db3535457093c1c817168ca8f8c2ff76265745"
+    },
+    {
+      "id": "aep-landing-day",
+      "output": "public/airports/aep/landing-day.webp",
+      "input": {
+        "role": "style and local setting reference; geometry replaced",
+        "path": "public/airports/aep/landing-day.webp",
+        "revision": "f7b140f"
+      },
+      "prompt": "Use case: stylized-concept. Correct a flight-scene illustration for an ambient airport app. Produce ONE opaque 1672×941 edge-to-edge landscape pixel-art image.\nInput image 1 is a STYLE AND LOCAL SETTING reference only. Replace its incorrect plane/runway geometry.\nPerspective construction, essential: a runway-side telephoto spotter camera looking PERPENDICULAR across the runway. Runway direction is strictly LEFT TO RIGHT across the image, with its two long edges and dashed centerline horizontal. Distant terminal sits behind the runway. The aircraft flies LEFT TO RIGHT in an exact SIDE PROFILE, nose pointing right, no yaw toward the viewer, no front-facing nose or two symmetrically visible engine intakes. Its ground track is parallel to the runway centerline. Show one near-side engine and physically coherent wings/undercarriage in side view.\nLANDING moment: white unbranded twin-engine passenger jet with the reference's cyan and purple accents, main wheels just contacting the runway, a small tire-smoke puff trailing left, nose mildly raised 3–4 degrees, nose wheel still just above pavement. Both main gear contact points share the pavement plane; aircraft shadow is attached at the tires. Do not make the jet fly diagonally across the runway.\nComposition: whole aircraft contained around x=660..1450 and y=300..590; runway near y=560..660. Keep dark quiet grass in the lower-left third for UI text. Elegant detailed 1990s pixel art, crisp pixel clusters and cinematic depth, not a flat vector diagram. Match reference color palette, aircraft identity and local scenery character. Clear bright day, DRY matte pavement, empty clear sky. No baked-in weather, clouds, rain, fog, sun, moon, stars, text, numbers, logos, interface or border. A coherent beautiful airport illustration, not a map.\nSetting: Aeroparque Jorge Newbery, Buenos Aires. Flat coastal land, Río de la Plata along the lower-right shore, low terminal and control tower behind runway, distant Buenos Aires skyline. No hills. Preserve the reference's leafy frame, river palette and skyline character while reconstructing the side-on camera.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "c84932a7709e50a8eed5bc043a5f15ff451fb09c22ff01a7cb41352ef5a8cd11"
+    },
+    {
+      "id": "aep-landing-night",
+      "output": "public/airports/aep/landing-night.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/aep/landing-day.webp"
+      },
+      "prompt": "Use case: lighting-weather. Input image 1 is the EDIT TARGET: the corrected AEP LANDING day illustration. Create its matching NIGHT companion, one opaque 1672×941 image.\nChange illumination and color grading ONLY: deep indigo clear night, softly lit terminal windows, small warm runway lights, restrained cool light on the white/cyan/purple aircraft. Preserve the EXACT camera, crop, aircraft side profile, silhouette, size, position, wing/gear anatomy, wheel contact, tire smoke, every building, tree, runway edge and centerline. No movement or redrawing of geometry; it must crossfade cleanly over the day image.\nThe runway and apron must remain DRY, MATTE asphalt. NO wet gloss, puddles, mirror reflections, long glowing streaks or rain sheen. Small localized light pools immediately around lamps are fine. Preserve natural water reflections only where river water already exists. Keep the jet visible without turning it into a glowing object. Retain detailed crisp pixel art and quiet dark lower-left foreground. Empty clear dark sky, no stars, moon, clouds, fog, rain, added text, logos or UI.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "946f19cb50c105050ef2b8a4d1deed0a93b053c8cc4643e79d5960b99abcf753"
+    },
+    {
+      "id": "aep-takeoff-day",
+      "output": "public/airports/aep/takeoff-day.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/aep/landing-day.webp"
+      },
+      "prompt": "Use case: precise-object-edit. Input image 1 is the EDIT TARGET: the approved AEP side-on LANDING scene. Create its TAKEOFF daytime companion, ONE opaque 1672×941 image.\nKeep EXACTLY the same camera, framing, runway geometry, horizontal long runway edges, runway centerline, terminal, landscape, trees, foreground, sky, palette, crisp pixel-art texture and scale. This is the same airport view. Only change the jet's height/pitch/contact state and its pavement shadow, and remove ALL tire smoke.\nAircraft remains in a strict SIDE PROFILE, moving LEFT TO RIGHT, nose pointing right. NO yaw toward the viewer, no three-quarter/front view. Its ground track remains parallel to the horizontal runway centerline. Retain the same generic white passenger jet, cyan/purple markings, body proportions, engine/wing/gear anatomy. Aircraft entirely inside frame.\nTAKEOFF: rotate the aircraft in pitch to about 10 degrees nose-up around its main gear, WITHOUT changing yaw or horizontal ground-track direction, and move the jet up just enough that the MAIN wheels are around 35–50 image pixels clear of their former runway contact line. Gear still extended. The airplane has JUST lifted off; do not place it high in the sky. No wheel contact and no smoke. A dry matte shadow stays on the pavement under the flight path, separated from the tires. Preserve all background pixels outside the vacated/new aircraft and shadow regions.\nKeep pavement DRY and matte. No added clouds, weather, sunlight disk, text, numerals, logos, borders or UI. Maintain quiet lower-left foreground for the application's text.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "355cc66fad881773c2a01f2bf308b03b434d6c5241a2bbf8970cff8ecad28cce"
+    },
+    {
+      "id": "aep-takeoff-night",
+      "output": "public/airports/aep/takeoff-night.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/aep/takeoff-day.webp"
+      },
+      "prompt": "Use case: lighting-weather. Input image 1 is the EDIT TARGET: the corrected AEP TAKEOFF daytime scene. Create its matching NIGHT companion, ONE opaque 1672×941 image.\nChange illumination and color grading ONLY: deep indigo clear night, softly lit terminal windows, small warm runway lights and restrained cool illumination on the white/cyan/purple jet. Preserve EXACT camera, crop, every aircraft and background contour, aircraft side-profile direction, pitch, height above runway, size, position, gear, wings, pavement shadow position, runway edges, centerline, every building, tree and landscape. The plane remains airborne, moving LEFT TO RIGHT parallel to the runway, no tire smoke. No movement or redrawing: this must crossfade cleanly with the day image.\nPavement is DRY MATTE asphalt, NOT wet: no puddles, mirror gloss, long light reflections, rain sheen or glowing streaks. Allow only small localized pools at lamps. Preserve natural water reflections only in existing river water. Keep the aircraft readable without a neon outline. Retain crisp detailed pixel art and dark quiet lower-left foreground. Empty clear sky, no stars, moon, clouds, fog, rain, text, logos or UI.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "3943e5d4efad33016319b3a9ac7a66c9ae68ffc9e85a62db1ce9ad944e85a696"
+    },
+    {
+      "id": "mde-approach-day",
+      "output": "public/airports/mde/approach-day.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/mde/landing-day.webp"
+      },
+      "prompt": "Use case: precise-object-edit. Input image 1 is the EDIT TARGET: the approved MDE side-on LANDING scene. Create its APPROACH daytime companion, ONE opaque 1672×941 image.\nKeep EXACTLY the same camera, framing, runway geometry, horizontal long runway edges, runway centerline, terminal, landscape, trees, foreground, sky, palette, crisp pixel-art texture and scale. This is the same airport view. Only change the jet's height/pitch/contact state and its pavement shadow, and remove ALL tire smoke.\nAircraft remains in a strict SIDE PROFILE, moving LEFT TO RIGHT, nose pointing right. NO yaw toward the viewer, no three-quarter/front view. Its ground track remains parallel to the horizontal runway centerline. Retain the same generic white passenger jet, cyan/purple markings, body proportions, engine/wing/gear anatomy. Aircraft entirely inside frame.\nAPPROACH: move the jet upward so the main wheels are around y=420, about 150 image pixels above their landing contact line, at the same horizontal position and scale. Gear fully extended, fuselage almost level with a subtle 2-degree nose-up attitude. It is descending along the runway approach path, not banking or crossing the runway. No wheel contact, no smoke. A faint diffuse dry-pavement shadow directly below, coherent with the original lighting. Preserve all background pixels outside the vacated/new aircraft and shadow regions.\nKeep pavement DRY and matte. No added clouds, weather, sunlight disk, text, numerals, logos, borders or UI. Maintain quiet lower-left foreground for the application's text.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "5c432e5a7de4fe4f394a137ddebb5db5a36b86adbab85502fb12eec50e2a1c89"
+    },
+    {
+      "id": "mde-approach-night",
+      "output": "public/airports/mde/approach-night.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/mde/approach-day.webp"
+      },
+      "prompt": "Use case: lighting-weather. Input image 1 is the EDIT TARGET: the corrected MDE APPROACH daytime scene. Create its matching NIGHT companion, ONE opaque 1672×941 image.\nChange illumination and color grading ONLY: deep indigo clear night, softly lit terminal windows, small warm runway lights and restrained cool illumination on the white/cyan/purple jet. Preserve EXACT camera, crop, every aircraft and background contour, aircraft side-profile direction, pitch, height above runway, size, position, gear, wings, pavement shadow position, runway edges, centerline, every building, tree and landscape. The plane remains airborne, moving LEFT TO RIGHT parallel to the runway, no tire smoke. No movement or redrawing: this must crossfade cleanly with the day image.\nPavement is DRY MATTE asphalt, NOT wet: no puddles, mirror gloss, long light reflections, rain sheen or glowing streaks. Allow only small localized pools at lamps. Preserve natural water reflections only in existing river water. Keep the aircraft readable without a neon outline. Retain crisp detailed pixel art and dark quiet lower-left foreground. Empty clear sky, no stars, moon, clouds, fog, rain, text, logos or UI.",
+      "sourceDimensions": {
+        "width": 1671,
+        "height": 941
+      },
+      "sha256": "b9243605dbf2a407b027c82842f4caf1461373eadd8460acab77be07d5f42611"
+    },
+    {
+      "id": "mde-landing-day",
+      "output": "public/airports/mde/landing-day.webp",
+      "input": {
+        "role": "style and local setting reference; geometry replaced",
+        "path": "public/airports/mde/landing-day.webp",
+        "revision": "f7b140f"
+      },
+      "prompt": "Use case: stylized-concept. Correct a flight-scene illustration for an ambient airport app. Produce ONE opaque 1672×941 edge-to-edge landscape pixel-art image.\nInput image 1 is a STYLE AND LOCAL SETTING reference only. Replace its incorrect plane/runway geometry.\nPerspective construction, essential: a runway-side telephoto spotter camera looking PERPENDICULAR across the runway. Runway direction is strictly LEFT TO RIGHT across the image, with its two long edges and dashed centerline horizontal. Distant terminal sits behind the runway. The aircraft flies LEFT TO RIGHT in an exact SIDE PROFILE, nose pointing right, no yaw toward the viewer, no front-facing nose or two symmetrically visible engine intakes. Its ground track is parallel to the runway centerline. Show one near-side engine and physically coherent wings/undercarriage in side view.\nLANDING moment: white unbranded twin-engine passenger jet with the reference's cyan and purple accents, main wheels just contacting the runway, a small tire-smoke puff trailing left, nose mildly raised 3–4 degrees, nose wheel still just above pavement. Both main gear contact points share the pavement plane; aircraft shadow is attached at the tires. Do not make the jet fly diagonally across the runway.\nComposition: whole aircraft contained around x=660..1450 and y=300..590; runway near y=560..660. Keep dark quiet grass in the lower-left third for UI text. Elegant detailed 1990s pixel art, crisp pixel clusters and cinematic depth, not a flat vector diagram. Match reference color palette, aircraft identity and local scenery character. Clear bright day, DRY matte pavement, empty clear sky. No baked-in weather, clouds, rain, fog, sun, moon, stars, text, numbers, logos, interface or border. A coherent beautiful airport illustration, not a map.\nSetting: José María Córdova airport on the lush high Rionegro plateau outside Medellín. Green layered Andean hills, patchwork fields, low red-tile rural roofs, low terminal with curved roof and slim tower behind runway. No ocean, river or city skyscrapers. Preserve the reference's greenery, mountain palette and scenery character while reconstructing the side-on camera.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "b6d44bbbf4cdda10c35ebe68a37e936ec993593ecf334498562a0c2a75e19b87"
+    },
+    {
+      "id": "mde-landing-night",
+      "output": "public/airports/mde/landing-night.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/mde/landing-day.webp"
+      },
+      "prompt": "Use case: lighting-weather. Input image 1 is the EDIT TARGET: the corrected MDE LANDING day illustration. Create its matching NIGHT companion, one opaque 1672×941 image.\nChange illumination and color grading ONLY: deep indigo clear night, softly lit terminal windows, small warm runway lights, restrained cool light on the white/cyan/purple aircraft. Preserve the EXACT camera, crop, aircraft side profile, silhouette, size, position, wing/gear anatomy, wheel contact, tire smoke, every building, tree, runway edge and centerline. No movement or redrawing of geometry; it must crossfade cleanly over the day image.\nThe runway and apron must remain DRY, MATTE asphalt. NO wet gloss, puddles, mirror reflections, long glowing streaks or rain sheen. Small localized light pools immediately around lamps are fine. Preserve natural water reflections only where river water already exists. Keep the jet visible without turning it into a glowing object. Retain detailed crisp pixel art and quiet dark lower-left foreground. Empty clear dark sky, no stars, moon, clouds, fog, rain, added text, logos or UI.",
+      "sourceDimensions": {
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "a49c3c581e5433440b0864fb06ff82c7a707968e31016c180d30c33c67518eae"
+    },
+    {
+      "id": "mde-takeoff-day",
+      "output": "public/airports/mde/takeoff-day.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/mde/landing-day.webp"
+      },
+      "prompt": "Use case: precise-object-edit. Input image 1 is the EDIT TARGET: the approved MDE side-on LANDING scene. Create its TAKEOFF daytime companion, ONE opaque 1672×941 image.\nKeep EXACTLY the same camera, framing, runway geometry, horizontal long runway edges, runway centerline, terminal, landscape, trees, foreground, sky, palette, crisp pixel-art texture and scale. This is the same airport view. Only change the jet's height/pitch/contact state and its pavement shadow, and remove ALL tire smoke.\nAircraft remains in a strict SIDE PROFILE, moving LEFT TO RIGHT, nose pointing right. NO yaw toward the viewer, no three-quarter/front view. Its ground track remains parallel to the horizontal runway centerline. Retain the same generic white passenger jet, cyan/purple markings, body proportions, engine/wing/gear anatomy. Aircraft entirely inside frame.\nTAKEOFF: rotate the aircraft in pitch to about 10 degrees nose-up around its main gear, WITHOUT changing yaw or horizontal ground-track direction, and move the jet up just enough that the MAIN wheels are around 35–50 image pixels clear of their former runway contact line. Gear still extended. The airplane has JUST lifted off; do not place it high in the sky. No wheel contact and no smoke. A dry matte shadow stays on the pavement under the flight path, separated from the tires. Preserve all background pixels outside the vacated/new aircraft and shadow regions.\nKeep pavement DRY and matte. No added clouds, weather, sunlight disk, text, numerals, logos, borders or UI. Maintain quiet lower-left foreground for the application's text.",
+      "sourceDimensions": {
+        "width": 1671,
+        "height": 941
+      },
+      "sha256": "b6ff7f04c155916828e21101a126239b74fcbd43c1ec5d9ea5c53e58011cb644"
+    },
+    {
+      "id": "mde-takeoff-night",
+      "output": "public/airports/mde/takeoff-night.webp",
+      "input": {
+        "role": "edit target",
+        "path": "public/airports/mde/takeoff-day.webp"
+      },
+      "prompt": "Use case: lighting-weather. Input image 1 is the EDIT TARGET: the corrected MDE TAKEOFF daytime scene. Create its matching NIGHT companion, ONE opaque 1672×941 image.\nChange illumination and color grading ONLY: deep indigo clear night, softly lit terminal windows, small warm runway lights and restrained cool illumination on the white/cyan/purple jet. Preserve EXACT camera, crop, every aircraft and background contour, aircraft side-profile direction, pitch, height above runway, size, position, gear, wings, pavement shadow position, runway edges, centerline, every building, tree and landscape. The plane remains airborne, moving LEFT TO RIGHT parallel to the runway, no tire smoke. No movement or redrawing: this must crossfade cleanly with the day image.\nPavement is DRY MATTE asphalt, NOT wet: no puddles, mirror gloss, long light reflections, rain sheen or glowing streaks. Allow only small localized pools at lamps. Preserve natural water reflections only in existing river water. Keep the aircraft readable without a neon outline. Retain crisp detailed pixel art and dark quiet lower-left foreground. Empty clear sky, no stars, moon, clouds, fog, rain, text, logos or UI.",
+      "sourceDimensions": {
+        "width": 1671,
+        "height": 941
+      },
+      "sha256": "7d034382f994490a38ef8ca44928a695667632c694e91a7607109773c0657ced"
+    }
+  ]
+}

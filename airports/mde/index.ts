@@ -28,24 +28,24 @@ export const mde = defineAirport({
   },
   scenes: {
     approach: {
-      day: '/airports/mde/approach-day.webp',
-      night: '/airports/mde/approach-night.webp',
+      day: '/airports/mde/logan-framing/approach-day.webp',
+      night: '/airports/mde/logan-framing/approach-night.webp',
     },
     landing: {
-      day: '/airports/mde/landing-day.webp',
-      night: '/airports/mde/landing-night.webp',
+      day: '/airports/mde/logan-framing/landing-day.webp',
+      night: '/airports/mde/logan-framing/landing-night.webp',
     },
     taxi: {
-      day: '/airports/mde/taxi-day.webp',
-      night: '/airports/mde/taxi-night.webp',
+      day: '/airports/mde/logan-framing/taxi-day.webp',
+      night: '/airports/mde/logan-framing/taxi-night.webp',
     },
     takeoff: {
-      day: '/airports/mde/takeoff-day.webp',
-      night: '/airports/mde/takeoff-night.webp',
+      day: '/airports/mde/logan-framing/takeoff-day.webp',
+      night: '/airports/mde/logan-framing/takeoff-night.webp',
     },
     climb: {
-      day: '/airports/mde/climb-day.webp',
-      night: '/airports/mde/climb-night.webp',
+      day: '/airports/mde/logan-framing/climb-day.webp',
+      night: '/airports/mde/logan-framing/climb-night.webp',
     },
   },
 });

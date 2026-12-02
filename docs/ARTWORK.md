@@ -1,10 +1,12 @@
 # Airport artwork
 
-AEP's ten WebP files live in `public/airports/aep/`, one day/night pair for each flight phase. They were made using the built-in image-generation tool, not a paid API key in the application. The original source images were 1672×941 PNGs; delivery copies use `cwebp -q 90`. No image model runs for visitors.
+AEP's active ten WebP files live in `public/airports/aep/logan-framing/`, one day/night pair for each flight phase. The November 21 revision matches the original LoganWatch's phase-specific scale, camera and pixel style while retaining the local setting. See [framing and production notes](LOGAN-FRAMING.md) and the [exact prompt manifest](artwork/logan-framing-prompts.json). Earlier images remain in their previous directories. All were made using the built-in image-generation tool; no image model runs for visitors.
 
 The scenery is a stylized Aeroparque-inspired composition beside the Río de la Plata. It is not an accurate map or a depiction of the featured real aircraft. The basic scenes need no geographic calibration.
 
 ## AEP prompt set
+
+The approach, landing and takeoff pairs have a separate [alignment-revision workflow](SCENE-GEOMETRY.md) and exact prompt record. Use that workflow for these six replacement assets. The original prompts below are retained for provenance and for the unchanged taxi/climb scenes; they did not constrain aircraft/runway perspective adequately.
 
 The approach-day generation used this specification:
 
@@ -23,9 +25,11 @@ The night images were separate edits of their corresponding day images using thi
 
 ## Your own airport
 
-MDE provides a second original scene set for a mountainous inland airport. Its [complete prompt set and provenance](../airports/mde/ARTWORK.md) accompany the ten files in `public/airports/mde/`.
+MDE provides a second original scene set for a mountainous inland airport. Its [complete prompt set and provenance](../airports/mde/ARTWORK.md) accompany the ten active files in `public/airports/mde/logan-framing/`. This set follows the same phase-specific LoganWatch camera references while retaining MDE's inland scenery; earlier MDE assets remain preserved.
 
 Replace the airport, local landscape and skyline in the seed prompt. Use a recognizable but illustrative setting. Generate the day composition first, then derive night from that exact image. Do not generate unrelated day/night images: crossfading reveals geometry drift.
+
+Follow the [scene geometry review](SCENE-GEOMETRY.md) before approving any image. Establish one camera and a clear aircraft/runway relationship first; do not treat a good-looking aircraft and background as proof that their perspectives agree.
 
 Keep aircraft and identifying features visible when the browser crops a wide scene on a phone. Leave dark, relatively quiet space behind the flight card. Avoid baked-in rain/fog/cloud cover; the app overlays weather and adjusts lighting. Export same-size WebP pairs and put their public paths in the pack's `scenes` object.
 
@@ -35,6 +39,6 @@ Classic scenes are complete opaque illustrations. Boston's advanced layered mode
 
 ## AEP airport map
 
-AEP also includes separate day/night map artwork registered to its runway and taxiways. The [map walkthrough](../airports/aep/MAP.md) contains its OpenStreetMap source, reproducible drawing guide, exact built-in image-generation prompts and registration checks. These are two additional assets; the ten flight-phase scenes remain unchanged. No aircraft are painted into the maps: the app overlays reported traffic.
+AEP also includes separate day/night map artwork registered to its runway and taxiways. The [map walkthrough](../airports/aep/MAP.md) contains its OpenStreetMap source, reproducible drawing guide, exact built-in image-generation prompts and registration checks. These are two additional assets, independent of the ten flight-phase scenes. No aircraft are painted into the maps: the app overlays reported traffic.
 
 MDE's [map walkthrough](../airports/mde/MAP.md) follows the same process for its inland runway, curved terminal and surrounding green plateau. Its source and authoring script are separate from AEP's; the renderer is shared.

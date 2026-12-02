@@ -1,0 +1,329 @@
+{
+  "date": "2026-11-21",
+  "tool": "built-in image_gen",
+  "purpose": "Match original LoganWatch phase-specific framing and pixel style, retaining each airport's local setting.",
+  "delivery": {
+    "width": 1672,
+    "height": 941,
+    "format": "WebP",
+    "quality": 90
+  },
+  "assets": [
+    {
+      "id": "mde-climb-day",
+      "airport": "mde",
+      "phase": "climb",
+      "light": "day",
+      "references": [
+        "public/art/climb-day.webp",
+        "public/airports/mde/neon/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: one finished daytime CLIMB scene for MDE / José María Córdova airport on the Rionegro plateau, Colombia; opaque edge-to-edge landscape 1672×941.\nImage 1 is the original LoganWatch CLIMB artwork: the primary reference for CAMERA, PERSPECTIVE, AIRCRAFT SCALE AND PLACEMENT, and exact crisp pixel-art style. Image 2 is the current MDE scene: reference for LOCAL LANDSCAPE AND AIRPORT IDENTITY only. Its airplane is too large and its camera should NOT be copied.\nCreate this airport's version of image 1. Closely match image 1's wide observer view and depth: one modestly sized generic white/cyan/magenta passenger jet in the UPPER RIGHT, climbing toward the right, seen from a low side/three-quarter view with foreshortened wings and visible undersides, nose pitched about 12 degrees. Aircraft bounding box approximately x=890..1390, y=130..330 in the 1672×941 canvas: only 30% of frame width. Full jet and wings visible, generous sky margins. Gear fully retracted for CLIMB, no wheels. Do not enlarge the jet to fill space. Match the relative size of the buildings and separation between airplane, runway and distant landscape in image 1.\nReplace Boston's coastal foreground with low dark green grasses and a little airport perimeter vegetation; replace harbor/skyline/bridges with layered lush green Rionegro plateau hills, patchwork fields and small red-tile rural roofs. Keep a low terminal and slim control tower, inspired by image 2, on the left midground. MDE is inland: NO water, harbor, bridges, downtown towers or Boston buildings.\nRunway traverses the lower-middle frame along the aircraft's departure direction, with credible ground perspective, terminal behind it and foreground depth beneath it. Horizon and airport baseline around 55–63% image height. Aircraft must feel part of a wide airport landscape, not a close-up pasted in front of it. Quiet darker lower-left region for the app's text.\nCopy the original's deliberately chunky square pixels, stepped silhouettes, limited color ramps, cyan blue daylight, hot pink details and deep indigo shadows. No smooth anime outlines, photoreal surfaces or vector shapes. Clear EMPTY blue sky: omit the original's clouds and sun because weather is added by the app. Dry matte pavement. No text, letters, numerals, airline logos, UI, border, labels, watermark, stars, moon, rain, fog or extra flying aircraft. One finished scene, not a comparison sheet.",
+      "source": ".context/logan-framing/mde-climb-day.png",
+      "output": "public/airports/mde/logan-framing/climb-day.webp",
+      "sha256": "4b5a73a3b07ce936a0a1024e5b545ef88682bc113c8f8f31af9560ea89e1e094",
+      "sourceSha256": "c9d17706ecdcee2b5fbe248c95a8cc5a19469b38d3d7674cd1028a7f6156fac2"
+    },
+    {
+      "id": "aep-climb-day",
+      "airport": "aep",
+      "phase": "climb",
+      "light": "day",
+      "references": [
+        "public/art/climb-day.webp",
+        "public/airports/aep/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: one finished daytime CLIMB scene for AEP / Aeroparque Jorge Newbery beside the Río de la Plata, Buenos Aires; opaque edge-to-edge landscape 1672×941.\nImage 1 is the original LoganWatch CLIMB artwork: the primary reference for CAMERA, PERSPECTIVE, AIRCRAFT SCALE AND PLACEMENT, and exact crisp pixel-art style. Image 2 is the current AEP scene: reference for LOCAL LANDSCAPE AND AIRPORT IDENTITY only. Its airplane is too large and its camera should NOT be copied.\nCreate this airport's version of image 1. Closely match image 1's wide observer view and depth: one modestly sized generic white/cyan/magenta passenger jet in the UPPER RIGHT, climbing toward the right, seen from a low side/three-quarter view with foreshortened wings and visible undersides, nose pitched about 12 degrees. Aircraft bounding box approximately x=890..1390, y=130..330 in the 1672×941 canvas: only 30% of frame width. Full jet and wings visible, generous sky margins. Gear fully retracted for CLIMB, no wheels. Do not enlarge the jet to fill space. Match the relative size of the buildings and separation between airplane, runway and distant landscape in image 1.\nReplace Boston's skyline, harbor islands and bridges with Buenos Aires' distant flat city skyline and the broad Río de la Plata. A low Aeroparque terminal and slim control tower occupy the left midground. Retain local coastal character from image 2, a broad unbroken river and modest seawall, no Boston bridges or mountainous coast.\nRunway traverses the lower-middle frame along the aircraft's departure direction, with credible ground perspective, terminal behind it and foreground depth beneath it. Horizon and airport baseline around 55–63% image height. Aircraft must feel part of a wide airport landscape, not a close-up pasted in front of it. Quiet darker lower-left region for the app's text.\nCopy the original's deliberately chunky square pixels, stepped silhouettes, limited color ramps, cyan blue daylight, hot pink details and deep indigo shadows. No smooth anime outlines, photoreal surfaces or vector shapes. Clear EMPTY blue sky: omit the original's clouds and sun because weather is added by the app. Dry matte pavement. No text, letters, numerals, airline logos, UI, border, labels, watermark, stars, moon, rain, fog or extra flying aircraft. One finished scene, not a comparison sheet.",
+      "source": ".context/logan-framing/aep-climb-day.png",
+      "output": "public/airports/aep/logan-framing/climb-day.webp",
+      "sha256": "e30800de13a7dafa5153e41e7b1203fea60537dfe5d19cd5ba8641787a81238a",
+      "sourceSha256": "9d24ca91a5be6f442132289fde46380ab9607472979f93ededc52d767a60f8bf"
+    },
+    {
+      "id": "mde-approach-day",
+      "airport": "mde",
+      "phase": "approach",
+      "light": "day",
+      "references": [
+        "public/art/arrival-day.webp",
+        "public/airports/mde/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime APPROACH flight scene for MDE, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH APPROACH scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved MDE CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nAPPROACH. Use image 1's low viewing angle toward a distant runway threshold and a passenger jet seen FROM BEHIND, wings level and landing gear down, flying AWAY toward that runway. The nose/flight path and runway vanishing direction must agree. Keep the airplane modest: wingspan about 44–47% of frame width, centered around x=570, bounding approximately x=190..950 and y=100..400. Leave a generous clear sky margin. The runway threshold is around x=970,y=650 and extends toward its distant vanishing point around x=970,y=585. Preserve plausible alignment between final approach track and runway axis in three-dimensional perspective.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: José María Córdova on the INLAND Rionegro plateau, as image 2. Layered green hills, patchwork fields, small red-tile rural roofs, low curved terminal and slim tower. Replace all Boston water with grass/meadows/airport foreground. NO harbor, sea, river, bridges or dense downtown skyline. Keep hills distant enough that the airport and sky breathe.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/mde-approach-day.png",
+      "output": "public/airports/mde/logan-framing/approach-day.webp",
+      "sha256": "1271c5489e76fca0e1ce545fec5c26da245ace3354c1d70e50693334d6bdbf6d",
+      "sourceSha256": "e0d537af96eaa7e42453125ad505d0e75baac139fe6343940442da3d5510f5e4"
+    },
+    {
+      "id": "mde-landing-day",
+      "airport": "mde",
+      "phase": "landing",
+      "light": "day",
+      "references": [
+        "public/art/landing-day.webp",
+        "public/airports/mde/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime LANDING flight scene for MDE, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH LANDING scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved MDE CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nLANDING. Use image 1's wide low runway-side three-quarter view of a jet touching down toward the RIGHT. Wingspan around 44% of the canvas, overall bounding box approximately x=240..980, y=350..595. Main wheels actually touch the SAME runway pavement plane, modest nose-up attitude, nose wheel above runway, small pale tire-smoke puff and tight contact shadow. Runway traverses the lower middle with its long edges sharing the aircraft's ground heading/vanishing direction. Do not paste a side-profile aircraft across a runway pointing in another direction.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: José María Córdova on the INLAND Rionegro plateau, as image 2. Layered green hills, patchwork fields, small red-tile rural roofs, low curved terminal and slim tower. Replace all Boston water with grass/meadows/airport foreground. NO harbor, sea, river, bridges or dense downtown skyline. Keep hills distant enough that the airport and sky breathe.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/mde-landing-day.png",
+      "output": "public/airports/mde/logan-framing/landing-day.webp",
+      "sha256": "7c4d9197b7914d81e1a88d6b4845e322e1146d79d6619f2287721e3e74b4556c",
+      "sourceSha256": "e9040504446db289383871654a6e969e3f3b09af7f85bd319e03c8d4662cf284"
+    },
+    {
+      "id": "mde-taxi-day",
+      "airport": "mde",
+      "phase": "taxi",
+      "light": "day",
+      "references": [
+        "public/art/taxi-day.webp",
+        "public/airports/mde/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime TAXI flight scene for MDE, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH TAXI scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved MDE CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nTAXI. Use image 1's low three-quarter airport-apron view. One level passenger jet moving slowly along the curved yellow taxiway centerline toward the viewer and RIGHT. ALL wheels have believable contact with the same pavement plane; nose wheel tracks the centerline and the aircraft turns consistently with it. Airplane a little farther away than in image 1: wingspan about 50% of frame width, bounding roughly x=220..1060 and y=360..700. Clear view of terminal behind/right and plenty of pavement/landscape around it. Compact contact shadow, no tire smoke.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: José María Córdova on the INLAND Rionegro plateau, as image 2. Layered green hills, patchwork fields, small red-tile rural roofs, low curved terminal and slim tower. Replace all Boston water with grass/meadows/airport foreground. NO harbor, sea, river, bridges or dense downtown skyline. Keep hills distant enough that the airport and sky breathe.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/mde-taxi-day.png",
+      "output": "public/airports/mde/logan-framing/taxi-day.webp",
+      "edits": [
+        {
+          "prompt": "Use case: precise-object-edit. Edit only the yellow taxiway centerline in this finished 1672×941 pixel-art image. The main bold yellow curve currently misses the airplane's nose wheel. Reroute this ONE line smoothly so it passes EXACTLY beneath the nose-wheel contact point (around x=850, y=700; follow the actual contact pixel in the input), then curves gently into the existing lower-right foreground line. Erase the obsolete curve segment left of the nosewheel, restoring matching gray dry pavement there. The part behind the aircraft must align with its ground trajectory. Do not add a second parallel line. Preserve EVERY OTHER PIXEL as closely as possible: entire airplane size/position/pose/gear, shadow, camera, terminal, scenery, sky, colors, all other markings, image dimensions and crisp pixel texture. No text, logos, other edits or added objects.",
+          "references": [
+            "public/airports/mde/logan-framing/taxi-day.webp"
+          ]
+        }
+      ],
+      "sha256": "fbfd16a8465931a1469ea3233e6507e16ee7fcb7ef4c2c34676fe714045fcdec",
+      "sourceSha256": "b8205cf289d9af824fd7dd5ab1da202b261d03c1f9d87c181f7a291fdd91d262"
+    },
+    {
+      "id": "mde-takeoff-day",
+      "airport": "mde",
+      "phase": "takeoff",
+      "light": "day",
+      "references": [
+        "public/art/takeoff-day.webp",
+        "public/airports/mde/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime TAKEOFF flight scene for MDE, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH TAKEOFF scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved MDE CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nTAKEOFF. Match image 1's wide low runway-side three-quarter camera and moderate nose-up pitch, jet departing to the RIGHT along runway axis. Aircraft spans only 39–41% of frame width, bounding roughly x=190..875 and y=365..565. Landing gear extended, main wheels JUST clear of the runway (about 15–25 pixels), with a separate soft shadow on the pavement under the departure path; no tire smoke. The jet's direction and projected runway long axis must describe the SAME departure path. No front-facing jet crossing a horizontal runway.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: José María Córdova on the INLAND Rionegro plateau, as image 2. Layered green hills, patchwork fields, small red-tile rural roofs, low curved terminal and slim tower. Replace all Boston water with grass/meadows/airport foreground. NO harbor, sea, river, bridges or dense downtown skyline. Keep hills distant enough that the airport and sky breathe.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/mde-takeoff-day.png",
+      "output": "public/airports/mde/logan-framing/takeoff-day.webp",
+      "sha256": "7e1c269e48abf84b14f04044d399ff2617e476637749e2363871844e01073f60",
+      "sourceSha256": "fe7de81ac1472377ecde9f857471e27dc8963fa61e3963d3c8f1ff3916005232"
+    },
+    {
+      "id": "aep-approach-day",
+      "airport": "aep",
+      "phase": "approach",
+      "light": "day",
+      "references": [
+        "public/art/arrival-day.webp",
+        "public/airports/aep/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime APPROACH flight scene for AEP, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH APPROACH scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved AEP CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nAPPROACH. Use image 1's low viewing angle toward a distant runway threshold and a passenger jet seen FROM BEHIND, wings level and landing gear down, flying AWAY toward that runway. The nose/flight path and runway vanishing direction must agree. Keep the airplane modest: wingspan about 44–47% of frame width, centered around x=570, bounding approximately x=190..950 and y=100..400. Leave a generous clear sky margin. The runway threshold is around x=970,y=650 and extends toward its distant vanishing point around x=970,y=585. Preserve plausible alignment between final approach track and runway axis in three-dimensional perspective.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: Aeroparque Jorge Newbery, Buenos Aires, as image 2. Flat waterfront beside the broad Río de la Plata, stone seawall, low terminal and control tower, distant Buenos Aires city skyline and sparse purple-flowering trees. No Boston buildings, harbor islands, suspension bridges or mountains.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/aep-approach-day.png",
+      "output": "public/airports/aep/logan-framing/approach-day.webp",
+      "sha256": "ffafc8895e1b0cc28d0d2f47adb61799e412fe2a4f7d505b50aae4bf199a7e97",
+      "sourceSha256": "09490b87684ba1d96796dff62b4dd928cacdef67689166a34be20b23042370f4"
+    },
+    {
+      "id": "aep-landing-day",
+      "airport": "aep",
+      "phase": "landing",
+      "light": "day",
+      "references": [
+        "public/art/landing-day.webp",
+        "public/airports/aep/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime LANDING flight scene for AEP, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH LANDING scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved AEP CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nLANDING. Use image 1's wide low runway-side three-quarter view of a jet touching down toward the RIGHT. Wingspan around 44% of the canvas, overall bounding box approximately x=240..980, y=350..595. Main wheels actually touch the SAME runway pavement plane, modest nose-up attitude, nose wheel above runway, small pale tire-smoke puff and tight contact shadow. Runway traverses the lower middle with its long edges sharing the aircraft's ground heading/vanishing direction. Do not paste a side-profile aircraft across a runway pointing in another direction.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: Aeroparque Jorge Newbery, Buenos Aires, as image 2. Flat waterfront beside the broad Río de la Plata, stone seawall, low terminal and control tower, distant Buenos Aires city skyline and sparse purple-flowering trees. No Boston buildings, harbor islands, suspension bridges or mountains.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/aep-landing-day.png",
+      "output": "public/airports/aep/logan-framing/landing-day.webp",
+      "sha256": "c65a2e49539ec2796a52667bcaae069b4c7d18ce46bce3ee3d6bf332de797034",
+      "sourceSha256": "90ad12497909fe78d6e6e09f73734254d56d6a8f81af44be68385c6bd3d7ae15"
+    },
+    {
+      "id": "aep-taxi-day",
+      "airport": "aep",
+      "phase": "taxi",
+      "light": "day",
+      "references": [
+        "public/art/taxi-day.webp",
+        "public/airports/aep/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime TAXI flight scene for AEP, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH TAXI scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved AEP CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nTAXI. Use image 1's low three-quarter airport-apron view. One level passenger jet moving slowly along the curved yellow taxiway centerline toward the viewer and RIGHT. ALL wheels have believable contact with the same pavement plane; nose wheel tracks the centerline and the aircraft turns consistently with it. Airplane a little farther away than in image 1: wingspan about 50% of frame width, bounding roughly x=220..1060 and y=360..700. Clear view of terminal behind/right and plenty of pavement/landscape around it. Compact contact shadow, no tire smoke.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: Aeroparque Jorge Newbery, Buenos Aires, as image 2. Flat waterfront beside the broad Río de la Plata, stone seawall, low terminal and control tower, distant Buenos Aires city skyline and sparse purple-flowering trees. No Boston buildings, harbor islands, suspension bridges or mountains.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/aep-taxi-day.png",
+      "output": "public/airports/aep/logan-framing/taxi-day.webp",
+      "edits": [
+        {
+          "prompt": "Use case: precise-object-edit. Edit only the yellow taxiway centerline in this finished 1672×941 pixel-art image. The main bold yellow curve currently misses the airplane's nose wheel. Reroute this ONE line smoothly so it passes EXACTLY beneath the nose-wheel contact point (around x=850, y=700; follow the actual contact pixel in the input), then curves gently into the existing lower-right foreground line. Erase the obsolete curve segment left of the nosewheel, restoring matching gray dry pavement there. The part behind the aircraft must align with its ground trajectory. Do not add a second parallel line. Preserve EVERY OTHER PIXEL as closely as possible: entire airplane size/position/pose/gear, shadow, camera, terminal, scenery, sky, colors, all other markings, image dimensions and crisp pixel texture. No text, logos, other edits or added objects.",
+          "references": [
+            "public/airports/aep/logan-framing/taxi-day.webp"
+          ]
+        }
+      ],
+      "sha256": "06a9f6a4577c34eed4e233becd8efed26aaaf36032312515fd33492b45b9c01c",
+      "sourceSha256": "4d6ae5d6ab269ec4b9868549516e728501749426450d754d821972e5dfd7c35a"
+    },
+    {
+      "id": "aep-takeoff-day",
+      "airport": "aep",
+      "phase": "takeoff",
+      "light": "day",
+      "references": [
+        "public/art/takeoff-day.webp",
+        "public/airports/aep/logan-framing/climb-day.webp"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset: ONE original daytime TAKEOFF flight scene for AEP, opaque 1672×941 landscape.\nInput image 1: ORIGINAL LOGANWATCH TAKEOFF scene, primary CAMERA, COMPOSITION, AIRCRAFT SCALE, PIXEL STYLE and physical flight-phase reference. Input image 2: the approved AEP CLIMB scene, reference for this airport's LOCAL SETTING, palette, airplane identity and environmental detail only. Produce this airport's version of image 1. Do not reuse image 2's climb camera or flight pose.\nTAKEOFF. Match image 1's wide low runway-side three-quarter camera and moderate nose-up pitch, jet departing to the RIGHT along runway axis. Aircraft spans only 39–41% of frame width, bounding roughly x=190..875 and y=365..565. Landing gear extended, main wheels JUST clear of the runway (about 15–25 pixels), with a separate soft shadow on the pavement under the departure path; no tire smoke. The jet's direction and projected runway long axis must describe the SAME departure path. No front-facing jet crossing a horizontal runway.\nCopy the original LoganWatch's wide observer perspective, real depth between foreground, airplane, terminal and far landscape. Use a generic white/cyan/magenta twin-engine passenger jet; no airline text or logos. Everything should look drawn by the SAME pixel artist as image 1: crisp chunky square pixel clusters, stepped contours, deliberate limited color ramps, deep navy shading and bright cyan daylight. No smooth anime painting, photographic microdetail, vector outlines or plastic rendering.\nLOCALITY: Aeroparque Jorge Newbery, Buenos Aires, as image 2. Flat waterfront beside the broad Río de la Plata, stone seawall, low terminal and control tower, distant Buenos Aires city skyline and sparse purple-flowering trees. No Boston buildings, harbor islands, suspension bridges or mountains.\nKeep foreground depth and ample breathing room, with a calm darker lower-left region for white app text. No close-up plane filling the frame. Runway and aircraft must share consistent perspective and physically plausible scale. Preserve recognizability at phone crop.\nClear EMPTY blue daytime sky, no baked-in clouds or sun: app adds weather. Dry matte pavement. No rain, fog, stars, moon, text, numerals, watermark, UI, borders, annotations, extra flying aircraft, diagram or comparison grid. ONE finished illustration.",
+      "source": ".context/logan-framing/aep-takeoff-day.png",
+      "output": "public/airports/aep/logan-framing/takeoff-day.webp",
+      "sha256": "99e5564d204c194433e5abcea0b988055d98ec421c7c3c93d93f57b56d6f9f90",
+      "sourceSha256": "db5c7f9ccc27e137b4d1dfb8aa63343b08e42557eae8060b982cd3eb4d7e4053"
+    },
+    {
+      "id": "mde-climb-night",
+      "airport": "mde",
+      "phase": "climb",
+      "light": "night",
+      "references": [
+        "public/airports/mde/logan-framing/climb-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied MDE CLIMB scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nMDE stays entirely inland, with green plateau hills and rural rooftops; no sea or city skyline.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/mde-climb-night.png",
+      "output": "public/airports/mde/logan-framing/climb-night.webp",
+      "sha256": "2db06a9d3ed0fedf2086fe116157142139a13eb728249fc3eb246cdad2afdcfc",
+      "sourceSha256": "667c47a7ea99f2d02dfe233f89d1c9d60d5cb6503411e729ba362ffa922ecee9"
+    },
+    {
+      "id": "aep-climb-night",
+      "airport": "aep",
+      "phase": "climb",
+      "light": "night",
+      "references": [
+        "public/airports/aep/logan-framing/climb-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied AEP CLIMB scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nAEP retains its broad Río de la Plata, flat Buenos Aires skyline, low terminal and waterfront; reflections may appear only ON THE WATER.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/aep-climb-night.png",
+      "output": "public/airports/aep/logan-framing/climb-night.webp",
+      "sha256": "58d70d04e6a9c866d12d6d6388b9f98bb034ef41aeee1917e64cc05f332659b4",
+      "sourceSha256": "775b70fca89b8064833311d87f21d9d10733bc5d998499ef62e781dccbb2b0a8"
+    },
+    {
+      "id": "mde-approach-night",
+      "airport": "mde",
+      "phase": "approach",
+      "light": "night",
+      "references": [
+        "public/airports/mde/logan-framing/approach-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied MDE APPROACH scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nMDE stays entirely inland, with green plateau hills and rural rooftops; no sea or city skyline.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/mde-approach-night.png",
+      "output": "public/airports/mde/logan-framing/approach-night.webp",
+      "sha256": "e175ad4572cdda2391b02f1941932aee6a781679f68f00ddf5c02b5e43fe8c00",
+      "sourceSha256": "6b2844b606630a19f5ba7694ce201b0d35b1516b4399aeb13beda7c793d9fa49"
+    },
+    {
+      "id": "mde-landing-night",
+      "airport": "mde",
+      "phase": "landing",
+      "light": "night",
+      "references": [
+        "public/airports/mde/logan-framing/landing-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied MDE LANDING scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nMDE stays entirely inland, with green plateau hills and rural rooftops; no sea or city skyline.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/mde-landing-night.png",
+      "output": "public/airports/mde/logan-framing/landing-night.webp",
+      "sha256": "b9cd5d8e04cab12a63074dd8d0e5ac36b2ea94929c1c3668f66704afd008d715",
+      "sourceSha256": "d5161b900bca526e3a026d074549f66c553beb83d6b912547849ee581a6b2b36"
+    },
+    {
+      "id": "mde-taxi-night",
+      "airport": "mde",
+      "phase": "taxi",
+      "light": "night",
+      "references": [
+        "public/airports/mde/logan-framing/taxi-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied MDE TAXI scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nMDE stays entirely inland, with green plateau hills and rural rooftops; no sea or city skyline.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/mde-taxi-night.png",
+      "output": "public/airports/mde/logan-framing/taxi-night.webp",
+      "sha256": "3eb553de71dbeace5e291d9d59006282aec2e1a00367bd352fb2376cbfdf18a1",
+      "sourceSha256": "5f0aea99c754a878954fc151f8646e894a366aae473ac18e30554f1b770bf1d5"
+    },
+    {
+      "id": "mde-takeoff-night",
+      "airport": "mde",
+      "phase": "takeoff",
+      "light": "night",
+      "references": [
+        "public/airports/mde/logan-framing/takeoff-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied MDE TAKEOFF scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nMDE stays entirely inland, with green plateau hills and rural rooftops; no sea or city skyline.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/mde-takeoff-night.png",
+      "output": "public/airports/mde/logan-framing/takeoff-night.webp",
+      "sha256": "93487e5e440e61670a7e588326055ae1b89840f0f60beccc80aff0893cba2ac5",
+      "sourceSha256": "84a4be5d1878c4471c8453c60175dc566717f65ee3501e03ec0f5f951420bd90"
+    },
+    {
+      "id": "aep-approach-night",
+      "airport": "aep",
+      "phase": "approach",
+      "light": "night",
+      "references": [
+        "public/airports/aep/logan-framing/approach-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied AEP APPROACH scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nAEP retains its broad Río de la Plata, flat Buenos Aires skyline, low terminal and waterfront; reflections may appear only ON THE WATER.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/aep-approach-night.png",
+      "output": "public/airports/aep/logan-framing/approach-night.webp",
+      "sha256": "3d8a0648593b72a0b0e77d1f4a7d4654bb390e1a627af149ce1beeeaa40d9420",
+      "sourceSha256": "eda6a19141dddbe3a84484fbfa2b8a0a053010cf31b215be9473f6c8282c7e34"
+    },
+    {
+      "id": "aep-landing-night",
+      "airport": "aep",
+      "phase": "landing",
+      "light": "night",
+      "references": [
+        "public/airports/aep/logan-framing/landing-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied AEP LANDING scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nAEP retains its broad Río de la Plata, flat Buenos Aires skyline, low terminal and waterfront; reflections may appear only ON THE WATER.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/aep-landing-night.png",
+      "output": "public/airports/aep/logan-framing/landing-night.webp",
+      "sha256": "c2625dc035d06654bca87bdcac9c70882231b896e23d93d9c68f50eea3fa42d9",
+      "sourceSha256": "802ce4f035e72ea6b4cbd2cfe6cc5b8ef3c7d2e99633a5772072f28df7688df3"
+    },
+    {
+      "id": "aep-taxi-night",
+      "airport": "aep",
+      "phase": "taxi",
+      "light": "night",
+      "references": [
+        "public/airports/aep/logan-framing/taxi-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied AEP TAXI scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nAEP retains its broad Río de la Plata, flat Buenos Aires skyline, low terminal and waterfront; reflections may appear only ON THE WATER.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/aep-taxi-night.png",
+      "output": "public/airports/aep/logan-framing/taxi-night.webp",
+      "sha256": "b2302442648d0579fc48986a3266f3e9a53931a29ab6bc284ef9778f4eec7cba",
+      "sourceSha256": "86fc2104abf5ffd22b2c0bd93b2b551944f0b768b2212e5bb79b96a3546ed560"
+    },
+    {
+      "id": "aep-takeoff-night",
+      "airport": "aep",
+      "phase": "takeoff",
+      "light": "night",
+      "references": [
+        "public/airports/aep/logan-framing/takeoff-day.webp",
+        "public/art/departure-arcade.webp"
+      ],
+      "prompt": "Use case: lighting-weather.\nAsset: matching NIGHT companion to the supplied AEP TAKEOFF scene. ONE opaque 1672×941 landscape illustration.\nInput image 1 is the EDIT TARGET and exact geometric blueprint. Input image 2 is original LoganWatch NIGHT artwork, reference for neon lighting and pixel palette ONLY.\nChange ONLY illumination and palette of image 1: rich deep indigo/navy clear night, cyan-lit aircraft highlights, restrained magenta trim, warm small terminal windows and amber/cyan runway lights. Match image 2's vibrant but dark 1990s arcade pixel-art treatment; preserve legible landscape detail.\nABSOLUTELY preserve image 1's camera, crop, airplane size, position, pose, direction, silhouette, wings, engines, gear/contact state, runway edges and markings, every building, tree, hill, water edge and perspective. This image will crossfade directly over image 1: no object, contour or edge may move, grow, shrink, disappear or be added. Do not replace the airplane with the plane from image 2.\nAEP retains its broad Río de la Plata, flat Buenos Aires skyline, low terminal and waterfront; reflections may appear only ON THE WATER.\nDry matte runway and taxiway, no rain sheen, wet pavement, puddles or long runway light reflections. Keep a clear EMPTY dark indigo sky with no stars, clouds, sun or moon because the app adds weather and sky effects. Keep image 1's pixel texture sharp. No text, letters, numbers, logos, UI, border, watermark, comparison grid or added aircraft. ONE finished matching night image.",
+      "source": ".context/logan-framing/aep-takeoff-night.png",
+      "output": "public/airports/aep/logan-framing/takeoff-night.webp",
+      "sha256": "f5bd5e31d56170cc1f317efb9000d7919b1ce1e27189c0f097553679939a6812",
+      "sourceSha256": "ca00ac31f7b40660c2182053c7756fb639a018a99a60863d45fc046aad71968f"
+    }
+  ]
+}

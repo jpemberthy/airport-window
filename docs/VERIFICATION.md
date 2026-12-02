@@ -2,6 +2,48 @@
 
 The initial v1.0 handoff was checked on November 17, 2026; the AEP map and MDE revisions were checked on November 18. These checks describe the snapshots, not a commitment to maintain them or a guarantee of future feed coverage.
 
+## v1.4.0 source checks — December 2, 2026
+
+Two reads of the running apps’ free traffic feeds at 15:26:17 and 15:26:55 UTC returned fresh ADSB.lol positions. Each app reported the expected ICAO code from `/api/health` and fresh weather from its own station.
+
+| Airport | Aircraft within 20 NM, first → second read | Aircraft with newer, changed positions | Closest in the second read |
+| --- | --- | --- | --- |
+| AEP / SABE | 11 → 12 | 9 | 0.2 NM |
+| MDE / SKRG | 3 → 3 | 2 | 10.4 NM |
+
+The MDE search area includes Olaya Herrera and overflying traffic. The regional feed can be active while the close-up runway map is quiet.
+
+A clean install on Node 22.23.5 passed 333 unit tests, lint and TypeScript checks. Each airport passed its 13-asset pack check, production build and 13 applicable Playwright scenarios. Both skipped the scenario for airports without a registered map. The browser tests use fixtures. All twenty selected scene files matched the SHA-256 hashes in the [artwork manifest](artwork/logan-framing-prompts.json).
+
+## Local LoganWatch framing revision — November 21, 2026
+
+- Added **20 opaque 1672×941 WebPs** in `public/airports/{aep,mde}/logan-framing/`, selected by their packs. Each phase uses its original Boston illustration as a camera, scale and pixel-style reference while retaining the local landscape. Climb aircraft now occupy approximately 30% of the source width, versus approximately 43–45% previously. All earlier artwork is preserved.
+- The [design notes](LOGAN-FRAMING.md) and [exact prompt manifest](artwork/logan-framing-prompts.json) record the built-in image-generation workflow, reference roles, taxi centerline corrections and source/delivery hashes. All source images and matching night companions were visually reviewed for heading, ground contact, shadows and dry pavement.
+- Classic images now honor the renderer's focal-point property. Phone controls moved to the quiet bottom foreground so they do not cover the approach tail or climb cockpit. A 30% horizontal approach focal point retains MDE's left wingtip. Final phone captures of every phase were reviewed, alongside desktop, dusk, night and weather captures. AEP's development artwork lab was also manually inspected through its phase, light and weather controls.
+- **333 tests across 40 files**, lint, TypeScript and both selected-pack asset checks passed. Both Docker production builds (`npm run build`) passed and restarted healthy on their existing separate volumes. After the last phone crop adjustment, lint and both phone all-phase/day/dusk/night browser scenarios passed again.
+- **13 Playwright scenarios passed for each airport**, with one inapplicable mapless-only scenario skipped per airport. These cover every phase at 390px/1440px by day/dusk/night, rain/fog/snow, unavailable feeds, labels, local time, globe, nearby controls, ambience, maps and production boundaries. Two AEP map timeouts in the first run did not recur in the complete rerun. Browser fixtures are synthetic and do not establish live coverage.
+- A separate live spot check at **19:48 UTC** returned fresh traffic and weather for both airports: five nearby aircraft at AEP and three around MDE. Both `/api/health` responses identified the expected airport; all twenty served image hashes matched the manifest. Counts change with traffic and reception, and the MDE radius includes EOH and passing aircraft.
+- The root selector remains AEP. MDE is built from an ignored isolated copy under `.context/logan-framing/mde-source`. The original LoganWatch working tree remains clean and all **266 tracked-file hashes** match the baseline. These checks preceded the v1.4.0 release preparation.
+
+## Local MDE neon artwork revision — November 19, 2026
+
+- Added ten opaque 1672×941 WebPs in `public/airports/mde/neon/`, selected by the MDE pack. All pre-existing artwork is preserved. All five phases now use the same side-on geometry and LoganWatch's cyan/magenta/indigo pixel-art treatment; climb no longer combines conflicting runway/aircraft perspectives. Taxi uses a yellow-marked taxiway. The registered map and shared renderer/provider code are unchanged.
+- The [prompt manifest](artwork/mde-neon-prompts.json) records the exact built-in image-generation prompts, input roles, source dimensions and delivered hashes. LoganWatch's actual climb day asset was fetched and matched the bundled Boston reference by SHA-256. Night style used the bundled Boston reference and the accepted MDE night palette.
+- Manually inspected source geometry and browser captures of all phases, including day/night and dusk blending. A phone capture exposed an Outbound badge overlapping the climb cockpit; the climb pair was resized/repositioned and the final phone/desktop captures reviewed again.
+- **333 tests across 40 files**, lint, typecheck and MDE asset validation passed. The Docker production build (`npm run build`) passed. **13 browser scenarios passed**, with one inapplicable mapless-only case skipped, covering day/dusk/night at 390px/1440px, adverse weather, unavailable feeds, audio and registered maps. Both all-phase browser scenarios were repeated successfully after the final climb framing correction. Browser flight/weather fixtures are synthetic.
+- Rebuilt `airport-window-mde` on localhost port 4318 from an isolated copy, keeping the source selector on AEP and preserving `airport-window-mde_airport-data`. Health reports SKRG; all ten served asset hashes match the selected files. AEP's existing container remains healthy. Live traffic was fresh; SKRG weather remained stale at the spot check.
+- The original Logan workspace's HEAD, clean Git status and all **266 tracked-file hashes** remain unchanged. Pre-existing local edits in Airport Window were preserved. This revision is local; nothing was published upstream or deployed publicly.
+
+## Local scene-alignment revision — November 18, 2026
+
+- Replaced the AEP and MDE approach, landing and takeoff day/night pairs: **12 WebPs**, all 1672×941. The new scenes use a side-on runway view with the aircraft traveling along its axis. Landing establishes the pavement/contact geometry; approach and takeoff derive from that same camera. Replacement night pavement stays dry and matte. Taxi, climb and registered maps are unchanged.
+- [Exact prompts, input roles, source dimensions and delivered hashes](artwork/scene-alignment-prompts.json) accompany the [geometry review workflow](SCENE-GEOMETRY.md). Original images remain in Git history. No shared application code, airport configuration, dependencies or provider behavior changed.
+- Manually reviewed the twelve source images and 50% day/night blends for aircraft/runway alignment, contact, shadows and contour drift. Reviewed app screenshots on phone and desktop, including darkness and weather overlays. Earlier release checks did not catch the painted aircraft/runway perspective issue; the added geometry checklist addresses that gap. Automated image loading and map registration are not proofs of physical plausibility.
+- **333 unit/integration tests across 40 files**, lint and typecheck passed. Both selected-pack asset checks, both Docker production builds, and the AEP native production build passed.
+- **13 Playwright scenarios passed for each airport** (26 total); each run skipped its inapplicable mapless-only scenario. Checks include every phase in daylight, dusk and darkness at 390px/1440px, rain/fog/snow, unavailable feeds, optional controls, local time, globe, ambience and existing map behavior. These are synthetic fixtures.
+- Rebuilt the existing AEP and MDE local containers with their separate SQLite volumes preserved. HTTP downloads of all twelve served assets match their local SHA-256 hashes. Both containers are healthy for the expected airport, and the source selector was restored to AEP.
+- The original LoganWatch HEAD, branch, Git status and all **266 tracked-file hashes** remain unchanged. This is a local revision; no new public release was published as part of the correction.
+
 ## v1.3 MDE map — November 18, 2026
 
 - MDE now includes a registered day/night airport map, with runway 01/19, the curved terminal, aprons and 101 taxiway/taxilane polylines. The [map walkthrough](../airports/mde/MAP.md) records sources, exact image prompts, licensing and reproduction steps. The editable OSM source, SVG scaffold and authoring script are included.
@@ -65,7 +107,9 @@ Both ADSB.lol and adsb.fi returned aircraft around AEP, and NOAA returned a SABE
 
 ## Dependency audit limitation
 
-Dependencies were upgraded in this release, including React, Vinext, Vite and the test tooling. The inherited critical advisories were removed. At release, `npm audit` still reports **11 high-severity dependency entries arising from one underlying advisory**, [GHSA-fc5q-39xc-vjpf / CVE-2026-112366](https://github.com/advisories/GHSA-fc5q-39xc-vjpf), in `picomatch` and its dependent packages. The advisory lists no patched version as of this check.
+On December 2, 2026, the v1.4.0 lockfile updated the transitive Terser dependency to 5.51.4. A fresh install and a full `npm audit` reported zero known advisories. Rerun the audit when installing a copy.
+
+For the November 17, 2026 check, dependencies were upgraded, including React, Vinext, Vite and the test tooling. The inherited critical advisories were removed. At that time, `npm audit` reported **11 high-severity dependency entries arising from one underlying advisory**, [GHSA-fc5q-39xc-vjpf / CVE-2026-112366](https://github.com/advisories/GHSA-fc5q-39xc-vjpf), in `picomatch` and its dependent packages. The advisory listed no patched version at the November check.
 
 The issue involves malicious glob patterns causing excessive regular-expression work. Airport Window has no user-facing glob-pattern input; this is not a full security audit or proof that every framework path is unaffected. Keep development tools private, do not build untrusted airport-pack code, and revisit the dependency when a fix is available. A compatible `fflate` patch is pinned through the package override. No audit results are suppressed, and this snapshot is not represented as vulnerability-free.
 

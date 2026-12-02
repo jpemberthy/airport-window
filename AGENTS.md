@@ -66,6 +66,8 @@ For deployment changes, also check startup without the author's accounts, databa
 
 Never claim a check passed if it wasn't run. List blocked or incomplete checks, feed failures, missing images and known dependency issues plainly. Keep license and data notices intact.
 
+For artwork changes, also follow `docs/SCENE-GEOMETRY.md`. Inspect the aircraft's heading relative to the runway, wheel contact, shadows and day/night geometry in the source images and the app. Loading, layout and map-registration tests do not validate painted flight-scene geometry. Keep dry night pavement free of baked-in rain reflections.
+
 ## Leave the person with something usable
 
 Report the selected airport, local URL, what works, anything unfinished, and exact stop/restart commands for their installation. For a new pack, identify its configuration and artwork paths. If deployment was requested, include the actual hosting/storage details and costs the operator has agreed to. Leave the app running for a requested preview. Don't promise future maintenance from the original author.

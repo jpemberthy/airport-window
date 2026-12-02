@@ -1,16 +1,26 @@
 # MDE artwork
 
-Ten original, illustrative Rionegro scenes created on November 18, 2026 with the **built-in image-generation tool**. No application API key or runtime image generation is involved. Delivered as 1672×941 opaque WebP files in `public/airports/mde/`, converted from generated PNGs with `cwebp -q 90`.
+The active November 21, 2026 set contains ten Rionegro flight scenes in `public/airports/mde/logan-framing/`. It matches the original LoganWatch's aircraft proportions, phase-specific camera angles and pixel style. Each opaque WebP is 1672×941, generated with the built-in image tool. See [framing notes](../../docs/LOGAN-FRAMING.md) and [exact prompts and hashes](../../docs/artwork/logan-framing-prompts.json). No application API key or runtime image generation is involved.
 
-The taxi-night and climb-night PNG outputs were 1671×941; their delivery conversion adds `-resize 1672 941` to match the other assets. All final WebP dimensions were checked.
+## Previous November 19 neon set
 
-Each day image is a separate composition for its flight phase; each night image edits that exact phase’s day image. The approach image establishes the palette and generic aircraft. The terminal, hills and rural buildings are imagined airport-inspired scenery, not measured geometry or an accurate depiction of a real aircraft. No aerial photograph or map was used. Original artwork is offered under the root MIT terms to the extent rights are held.
+The following description and reproduction instructions preserve the earlier side-profile revision in `public/airports/mde/neon/`; these files are no longer selected.
 
-## Files
+The five phases share a side-on camera and a left-to-right aircraft heading along horizontal pavement. Approach has extended gear clear of the runway; landing has main-wheel contact; takeoff has positive pitch and detached wheels; climb has retracted gear at greater height. Taxi is level on a yellow-marked taxiway. The aircraft, buildings and scenery use stepped pixel contours, cyan/magenta accents and deep indigo night shadows, with LoganWatch's `public/art/climb-day.webp` and `public/art/departure-arcade.webp` as direct style references. MDE retains its own inland Andean setting.
 
-For each of `approach`, `landing`, `taxi`, `takeoff`, `climb`: `<phase>-day.webp` and `<phase>-night.webp`. The pack references all ten directly; it inherits no AEP/Boston artwork.
+The previous climb composition combined a runway receding to the right with an aircraft yawed toward the viewer. The initial alignment revision had corrected only approach, landing and takeoff. This revision covers all five phases and both lighting states. Geometry and painted flight state are illustrative; they do not reconstruct the featured live aircraft's attitude or itinerary.
 
-## Exact generation prompts
+The terminal, hills and rural buildings are imagined airport-inspired scenery, not measured geometry. No aerial photograph or map was used. Original artwork is offered under the root MIT terms to the extent rights are held.
+
+## Files and provenance
+
+The November 19 pack selected `public/airports/mde/neon/<phase>-day.webp` and `<phase>-night.webp` for each phase. These and the earlier files in `public/airports/mde/` remain intact and unselected. The registered map is unchanged.
+
+[Exact prompts, input roles, source dimensions and delivered SHA-256 hashes](../../docs/artwork/mde-neon-prompts.json) record the November 19 set. The source PNGs are kept locally in `.context/mde-climb-fix/neon/`. Delivery uses `cwebp -q 90 -resize 1672 941`; generated widths varied slightly, so the explicit resize normalizes the pairs. Each night image was edited from its own day image, using the accepted climb night as the shared palette reference.
+
+## Historical generation prompts
+
+The November 18 [alignment prompts](../../docs/artwork/scene-alignment-prompts.json) and the original prompts below are retained as provenance for the unselected earlier images. They do not describe the active neon set.
 
 ### Approach — day
 
@@ -40,10 +50,10 @@ Use case: lighting-weather. Edit target: the supplied MDE approach-day illustrat
 
 ## Reproduce and review
 
-1. Generate approach-day from its text prompt, then use that image as the setting/style reference for the four other day prompts. Request one asset per call.
-2. Edit each day image into its night companion. Preserve the camera, aircraft pose, mountain silhouettes, terminal and runway positions; change illumination only.
-3. Keep the original PNG outputs. Copy the selected results into the project as WebPs: `cwebp -q 90 input.png -o public/airports/mde/<phase>-<light>.webp`. Verify every output is 1672×941.
-4. Select MDE in `airport.config.ts`. Use `/airport-lab` in development to review day, dusk and night with clear, rain, fog, snow and unavailable weather. The browser suite also covers MDE at phone and desktop sizes against its production build; fixtures are synthetic.
-5. Check lower-left text contrast, phone cropping, aircraft visibility and day/night geometry. Source art contains no rain/cloud/fog layers; the app provides them. Snow is a renderer stress test, not a claim about Rionegro weather.
+1. Follow the current prompt manifest's input roles. Establish the camera/geometry blueprint from the corrected takeoff, apply the actual LoganWatch style references to climb, then derive landing and the remaining day phases using the same camera and pixel treatment.
+2. Derive each night image from its own day PNG; use the accepted climb night only for lighting and palette. Keep silhouettes, contact/clearance, pavement edges and scenery aligned.
+3. Preserve the PNGs and convert to the `neon/` delivery paths using `cwebp -q 90 -resize 1672 941`. Check actual dimensions and hashes, not just filenames.
+4. Select MDE in an isolated build copy. Review every phase on phone and desktop in day, dusk and night, including rain, fog, snow and unavailable weather. The existing browser suite uses synthetic fixtures and does not establish live coverage.
+5. Follow [scene geometry review](../../docs/SCENE-GEOMETRY.md): inspect heading versus runway, contact shadows, gear state, day/night contours and crops. Keep pavement dry and skies free of baked-in weather. Snow is a renderer stress test, not a claim about Rionegro weather.
 
-MDE also includes a separate [registered airport map](MAP.md), with its own source geometry, calibration and two map illustrations. These ten flight scenes deliberately make no geographic-registration claim.
+MDE also includes a separate [registered airport map](MAP.md), with its own source geometry, calibration and two map illustrations. These ten flight scenes make no geographic-registration claim.
