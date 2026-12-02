@@ -3123,3 +3123,50 @@ body {
     display: none;
   }
 }
+
+.harbor-world.harbor-terrain {
+  filter: saturate(0.94) brightness(calc(var(--harbor-brightness) + 0.16));
+}
+.harbor-runway-detail {
+  mask-image: radial-gradient(ellipse, black 50%, transparent 74%);
+}
+.harbor-place {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, 10px);
+  color: #f1efe2;
+  text-shadow:
+    0 1px 2px #101d24,
+    0 0 5px #101d24,
+    0 0 8px #101d24;
+  font:
+    600 clamp(11px, 0.85vw, 17px) var(--font-geist-mono),
+    monospace;
+  white-space: nowrap;
+}
+.harbor-zoom {
+  pointer-events: auto;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 5px 13px;
+  border: 1px solid #93b3ba;
+  border-radius: 5px;
+  background: #101d2de6;
+  color: #eef5f3;
+  cursor: pointer;
+  font:
+    600 12px var(--font-geist-mono),
+    monospace;
+}
+.harbor-zoom:hover,
+.harbor-zoom:focus-visible {
+  background: #233c49;
+}
+@media (max-width: 760px) {
+  .harbor-zoom {
+    justify-self: start;
+  }
+}

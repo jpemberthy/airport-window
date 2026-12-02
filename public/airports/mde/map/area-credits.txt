@@ -1,0 +1,13 @@
+MDE and Medellín valley area map
+
+Terrain
+Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
+GLO-90 from https://registry.opendata.aws/copernicus-dem/ accessed December 2, 2026.
+
+Land cover
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221
+Creative Commons Attribution 4.0 International. https://creativecommons.org/licenses/by/4.0/
+
+Airport Window reprojects these sources into the airport illustration's ground coordinates and applies hillshading, day and night palettes and illustrative urban lighting. The flight feed is a separate live layer.

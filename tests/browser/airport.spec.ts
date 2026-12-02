@@ -328,6 +328,10 @@ for (const width of [320, 390, 1440])
       const map = page.locator('.living-airspace');
       await expect(map).toHaveAttribute('aria-hidden', 'false');
       await expect(map).toHaveAttribute('data-status', 'ready');
+      await expect(map).toHaveAttribute(
+        'data-zoom',
+        airport.map?.overview ? 'area' : 'airport',
+      );
       await expect(map.locator('.harbor-summary')).toContainText('aircraft');
       if (width < 760) {
         const controls = await page
@@ -449,6 +453,18 @@ for (const width of [320, 1440]) {
     if (airport.map) {
       await page.goto('/?mode=tv&view=map');
       const map = page.locator('.living-airspace.is-active');
+      if (airport.map.overview) {
+        await expect(map).toHaveAttribute('data-zoom', 'area');
+        await expect(map).toHaveAttribute(
+          'aria-label',
+          /1 aircraft in view, 0 outside view/,
+        );
+        await expect(map.locator('.harbor-terrain')).toBeVisible();
+        await map
+          .getByRole('button', { name: 'Zoom in to the airport' })
+          .click();
+        await expect(map).toHaveAttribute('data-zoom', 'airport');
+      }
       await expect(map).toHaveAttribute(
         'aria-label',
         /0 aircraft in view, 1 outside view/,
@@ -457,9 +473,34 @@ for (const width of [320, 1440]) {
         '+1 OUTSIDE VIEW',
       );
       await expect(map.locator('.harbor-world')).toBeVisible();
+      if (airport.map.overview) {
+        await map
+          .getByRole('button', { name: 'Zoom out to the wider area' })
+          .click();
+        await expect(map).toHaveAttribute(
+          'aria-label',
+          /1 aircraft in view, 0 outside view/,
+        );
+      }
       await expect(
         map.getByRole('region', { name: 'Regional traffic' }),
       ).toHaveCount(0);
     }
   });
 }
+
+test('missing wide terrain leaves the runway map usable', async ({ page }) => {
+  test.skip(!airport.map?.overview, 'Selected pack has no wide terrain');
+  await fixtures(page, 'regional');
+  await page.route('**' + airport.map!.overview!.night, (route) =>
+    route.abort(),
+  );
+  await page.goto('/?mode=tv&view=map');
+  const map = page.locator('.living-airspace.is-active');
+  await expect(map).toHaveAttribute('data-zoom', 'airport');
+  await expect(map).toHaveAttribute(
+    'aria-label',
+    /0 aircraft in view, 1 outside view/,
+  );
+  await expect(map.locator('.harbor-world')).toBeVisible();
+});

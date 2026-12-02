@@ -1,6 +1,14 @@
 # Medellín airport map
 
-MDE’s registered map is a fixed overhead illustration of José María Córdova in Rionegro: runway 01/19, its parallel taxiway, the curved terminal, aprons, cargo areas and surrounding green plateau. Open `/?mode=tv&view=map`, or enter TV mode and click **Show airport map**. Fresh positions and loaded artwork are required; flight scenes remain available when a map cannot be shown.
+The MDE map opens at a wide scale covering the 20-nautical-mile traffic radius. **Zoom in** returns to the registered overhead illustration of José María Córdova in Rionegro: runway 01/19, its parallel taxiway, the curved terminal, aprons, cargo areas and surrounding green plateau. Open `/?mode=tv&view=map`, or enter TV mode and click **Show airport map**. Fresh positions and loaded artwork are required; flight scenes remain available when a map cannot be shown.
+
+## Wide view
+
+The day and night relief maps use the same ground projection as the runway painting. The viewport fits the feed radius on desktop and phone. The MDE and EOH labels use the airport pack and the bundled airport gazetteer. The wider frame displays the latest reported positions with the existing aircraft renderer.
+
+[Copernicus DEM GLO-90](https://registry.opendata.aws/copernicus-dem/) supplies elevations. [ESA WorldCover 2021 v200](https://doi.org/10.5281/zenodo.7254221) supplies land cover, including built-up areas and water. Night lighting is an illustration derived from the built-up mask. The terrain is bundled with the airport pack. [Credits and licenses](../../public/airports/mde/map/area-credits.txt).
+
+For an artwork rebuild, install Python 3, NumPy, Rasterio, SciPy and Pillow. From the repository root run `python3 airports/mde/generate-area.py`. It reads the projection and texture extent from `map-geography.json`, caches the public source GeoTIFFs under `.context`, and exports the two WebPs. Globe coordinates use longitude/latitude. The texture extent is measured in original runway-map pixels. Both layers share the projection origin.
 
 ## Source and registration
 

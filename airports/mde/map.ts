@@ -18,6 +18,25 @@ export const mdeMap: AirportMap = {
     width: 1672,
     height: 941,
   },
+  overview: {
+    width: 88000,
+    height: 88000,
+    day: '/airports/mde/map/area-day.webp',
+    night: '/airports/mde/map/area-night.webp',
+    places: [
+      {
+        label: 'MDE · Rionegro',
+        lat: 6.164461,
+        lon: -75.423,
+      },
+      {
+        label: 'EOH · Medellín',
+        lat: 6.2197,
+        lon: -75.5906,
+      },
+    ],
+    credits: '/airports/mde/map/area-credits.txt',
+  },
   stationaryAnchors: [
     [0, 0],
     [1672, 0],

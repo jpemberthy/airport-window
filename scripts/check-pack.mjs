@@ -13,6 +13,8 @@ try {
   );
   if (airport.sharedArt) assets.push(...Object.values(airport.sharedArt));
   if (airport.map) assets.push(...Object.values(airport.map.assets));
+  if (airport.map?.overview)
+    assets.push(airport.map.overview.day, airport.map.overview.night);
   for (const asset of assets) {
     if (
       !asset.startsWith('/') ||
