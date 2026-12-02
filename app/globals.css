@@ -3127,20 +3127,28 @@ body {
 .harbor-world.harbor-terrain {
   filter: saturate(0.94) brightness(calc(var(--harbor-brightness) + 0.16));
 }
+.harbor-exposure {
+  position: absolute;
+  inset: 0;
+}
+.harbor-world img.harbor-airfield {
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
 .harbor-runway-detail {
   mask-image: radial-gradient(ellipse, black 50%, transparent 74%);
 }
 .harbor-place {
   position: absolute;
   z-index: 1;
-  transform: translate(-50%, 10px);
+  transform: translate(-50%, clamp(13px, 1.7vmin, 28px));
   color: #f1efe2;
   text-shadow:
     0 1px 2px #101d24,
     0 0 5px #101d24,
     0 0 8px #101d24;
   font:
-    600 clamp(11px, 0.85vw, 17px) var(--font-geist-mono),
+    500 clamp(11px, 0.74vw, 14px) var(--font-geist-mono),
     monospace;
   white-space: nowrap;
 }

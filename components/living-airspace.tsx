@@ -355,27 +355,45 @@ export default function LivingAirspace({
             top: frame.y + frame.top * frame.scale,
           }}
         >
-          {/* oxlint-disable-next-line next/no-img-element -- Locally bundled, georeferenced terrain layers. */}
-          <img className="harbor-night" src={overview.night} alt="" />
-          {/* oxlint-disable-next-line next/no-img-element -- Both relief images share the same extent. */}
-          <img className="harbor-day" src={overview.day} alt="" />
+          {(['night', 'day'] as const).map((light) => (
+            <div key={light} className={`harbor-exposure harbor-${light}`}>
+              {/* oxlint-disable-next-line next/no-img-element -- Registered, locally bundled map art. */}
+              <img src={overview[light]} alt="" />
+              {overview.detail && (
+                // oxlint-disable-next-line next/no-img-element -- A sharper crop of the same exposure for high-density displays.
+                <img
+                  className="harbor-airfield"
+                  src={overview.detail[light]}
+                  alt=""
+                  style={{
+                    width: `${(100 * overview.detail.width) / overview.width}%`,
+                    height: `${(100 * overview.detail.height) / overview.height}%`,
+                  }}
+                />
+              )}
+            </div>
+          ))}
         </div>
       )}
-      <div
-        className={wide ? 'harbor-world harbor-runway-detail' : 'harbor-world'}
-        style={{
-          width: HARBOR_WIDTH * frame.scale,
-          height: HARBOR_HEIGHT * frame.scale,
-          left: frame.x,
-          top: frame.y,
-        }}
-        aria-hidden="true"
-      >
-        {/* oxlint-disable-next-line next/no-img-element -- Authored, preloaded fixed-composition artwork. */}
-        <img className="harbor-night" src={HARBOR_ASSETS[0]} alt="" />
-        {/* oxlint-disable-next-line next/no-img-element -- Day and night share one registered composition. */}
-        <img className="harbor-day" src={HARBOR_ASSETS[1]} alt="" />
-      </div>
+      {(!wide || !overview?.detail) && (
+        <div
+          className={
+            wide ? 'harbor-world harbor-runway-detail' : 'harbor-world'
+          }
+          style={{
+            width: HARBOR_WIDTH * frame.scale,
+            height: HARBOR_HEIGHT * frame.scale,
+            left: frame.x,
+            top: frame.y,
+          }}
+          aria-hidden="true"
+        >
+          {/* oxlint-disable-next-line next/no-img-element -- Authored, preloaded fixed-composition artwork. */}
+          <img className="harbor-night" src={HARBOR_ASSETS[0]} alt="" />
+          {/* oxlint-disable-next-line next/no-img-element -- Day and night share one registered composition. */}
+          <img className="harbor-day" src={HARBOR_ASSETS[1]} alt="" />
+        </div>
+      )}
       <div className="harbor-atmosphere" aria-hidden="true" />
       <div className="harbor-vignette" aria-hidden="true" />
       {wide &&

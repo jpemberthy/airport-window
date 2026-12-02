@@ -15,8 +15,8 @@
   "overview": {
     "width": 88000,
     "height": 88000,
-    "day": "/airports/mde/map/valley-day.webp",
-    "night": "/airports/mde/map/valley-night.webp",
+    "day": "/airports/mde/map/valley-airport-day.webp",
+    "night": "/airports/mde/map/valley-airport-night.webp",
     "places": [
       {
         "label": "MDE · Rionegro",
@@ -29,7 +29,13 @@
         "lon": -75.5906
       }
     ],
-    "credits": "/airports/mde/map/area-credits.txt"
+    "credits": "/airports/mde/map/area-credits.txt",
+    "detail": {
+      "width": 3666.6666666666665,
+      "height": 2750.0,
+      "day": "/airports/mde/map/airport-detail-day.webp",
+      "night": "/airports/mde/map/airport-detail-night.webp"
+    }
   },
   "referenceLatitude": 6.164461
 }

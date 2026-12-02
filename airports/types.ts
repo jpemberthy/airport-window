@@ -29,6 +29,8 @@ export interface AirportMap {
     day: string;
     night: string;
     credits: string;
+    /** Centered higher-resolution part of the same painted overview, in map units. */
+    detail?: { width: number; height: number; day: string; night: string };
     places: { label: string; lon: number; lat: number }[];
   };
   stationaryAnchors: Point[];

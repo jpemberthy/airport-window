@@ -460,6 +460,12 @@ for (const width of [320, 1440]) {
           /1 aircraft in view, 0 outside view/,
         );
         await expect(map.locator('.harbor-terrain')).toBeVisible();
+        if (airport.map.overview.detail) {
+          await expect(
+            map.locator('.harbor-exposure .harbor-airfield'),
+          ).toHaveCount(2);
+          await expect(map.locator('.harbor-runway-detail')).toHaveCount(0);
+        }
         await map
           .getByRole('button', { name: 'Zoom in to the airport' })
           .click();
