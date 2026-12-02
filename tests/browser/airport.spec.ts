@@ -39,7 +39,7 @@ async function fixtures(
             callsign: 'ZZZ123',
             registration: null,
             aircraftType: 'A320',
-            lat: airport.center.lat + 0.01,
+            lat: airport.center.lat + (phase === 'regional' ? 0.29 : 0.01),
             lon: airport.center.lon,
             altitudeFt: isGround ? 0 : airport.elevationFt + height,
             speedKt: isGround ? 18 : 160,
@@ -431,3 +431,43 @@ test('map link waits for assets and fresh data, then opens the registered view',
     'true',
   );
 });
+
+for (const width of [320, 1440]) {
+  test(`${width}px: regional reports appear on the homepage and outside the runway map`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 740 : 900 });
+    await fixtures(page, 'regional');
+    await page.goto('/');
+    const region = page.getByRole('region', {
+      name: 'Regional traffic',
+      exact: true,
+    });
+    await expect(region.locator('[data-aircraft="abcdef"]')).toBeVisible();
+    const detail = region.getByRole('button', { name: /Details for/ });
+    await expect(detail).toContainText('ZZZ123');
+    await detail.click();
+    await expect(
+      page.getByRole('dialog', { name: 'Flight details' }),
+    ).toContainText('ZZZ123');
+    await page.getByRole('button', { name: 'Close flight details' }).click();
+    expect(
+      await page
+        .locator('body')
+        .evaluate((el) => el.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    if (airport.map) {
+      await page.goto('/?mode=tv&view=map');
+      const map = page.locator('.living-airspace.is-active');
+      await expect(map).toHaveAttribute(
+        'aria-label',
+        /0 aircraft in view, 1 outside view/,
+      );
+      await expect(map.locator('[data-aircraft="abcdef"]')).toBeVisible();
+    }
+    await page.clock.fastForward(75_000);
+    await expect(page.locator('[data-aircraft="abcdef"]:visible')).toHaveCount(
+      0,
+    );
+  });
+}

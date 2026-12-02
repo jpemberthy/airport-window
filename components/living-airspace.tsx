@@ -1,5 +1,6 @@
 'use client';
 
+import { RegionalTraffic } from '@/components/regional-traffic';
 import { airport } from '@/lib/airport';
 
 import {
@@ -297,7 +298,7 @@ export default function LivingAirspace({
     view.feedTotal === 0
       ? `Quiet over ${airport.name}`
       : view.total === 0
-        ? 'Quiet in this view'
+        ? 'Airport map'
         : 'IN THIS VIEW';
   const style = {
     '--harbor-day': harborDayMix(profile.daylight),
@@ -333,6 +334,13 @@ export default function LivingAirspace({
       <div className="harbor-atmosphere" aria-hidden="true" />
       <div className="harbor-vignette" aria-hidden="true" />
       <canvas ref={canvas} className="harbor-canvas" aria-hidden="true" />
+      {visible && view.total === 0 && view.outside > 0 && (
+        <RegionalTraffic
+          aircraft={view.aircraft.map(
+            ({ id }) => (display?.tracks ?? tracks).get(id)!.current,
+          )}
+        />
+      )}
       <div className="harbor-weather">
         <time>
           {new Date(now || 0).toLocaleTimeString('en-US', {

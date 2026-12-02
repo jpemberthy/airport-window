@@ -41,6 +41,7 @@
     margin: 0 auto;
   }
   .phone-header h1 {
+    min-width: 0;
     display: flex;
     align-items: center;
     margin: 0;
@@ -53,6 +54,11 @@
     margin-right: 7px;
     font-size: 25px;
     font-weight: 400;
+  }
+  .phone-wordmark {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .phone-period {
     color: #e8a0d5;
@@ -960,5 +966,46 @@
   .observatory.presentation-mode .airspace-summary > span:first-child,
   .observatory.presentation-mode .airspace-summary small {
     grid-column: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .flight-grid > .regional-traffic {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+  .flight-grid .regional-scope > svg {
+    max-height: min(32dvh, 250px);
+  }
+  .observatory:not(.presentation-mode)
+    .flight-grid.has-regional
+    .phone-view-trigger {
+    position: static;
+    margin: 8px 12px;
+  }
+  .observatory.presentation-mode .flight-grid.has-regional {
+    align-content: center;
+    grid-template-rows: auto;
+  }
+  .observatory.presentation-mode .flight-grid > .regional-traffic {
+    width: 100%;
+  }
+  .presentation-mode .regional-readout ul {
+    max-height: 20dvh;
+  }
+}
+@media (max-height: 500px) {
+  .presentation-mode .flight-grid > .regional-traffic {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+  }
+  .presentation-mode .regional-scope > svg,
+  .presentation-mode .regional-readout ul {
+    max-height: 35dvh;
+  }
+  .regional-inset {
+    top: 50%;
+    padding: 6px;
   }
 }

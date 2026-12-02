@@ -159,7 +159,7 @@ SQLite lives in a persistent Docker volume; initialization and cleanup are autom
 
 ![Aeroparque's registered airport map at night, with its runway and terminal beside the Río de la Plata](public/airports/aep/map/night.webp)
 
-Enter **TV mode → Show airport map**, or open **[/?mode=tv&view=map](http://localhost:3000/?mode=tv&view=map)** on your instance. Fresh reported positions move over the registered illustration; aircraft outside the view are counted separately. Ground reception can be sparse even when the wider region has traffic.
+Enter **TV mode → Show airport map**, or open **[/?mode=tv&view=map](http://localhost:3000/?mode=tv&view=map)** on your instance. Fresh reported positions move over the registered illustration. When every reported aircraft is outside the runway view, a north-up inset shows their regional positions. The homepage also shows these positions and selectable aircraft details whenever there is fresh traffic but no identifiable flight phase. Ground reception can be sparse even when the wider region has traffic.
 
 [How AEP's map was made](airports/aep/MAP.md) · [How MDE's map was made](airports/mde/MAP.md). Map geography © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 

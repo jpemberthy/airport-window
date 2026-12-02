@@ -257,7 +257,10 @@ describe('approved live harbor lifecycle', () => {
       vi.advanceTimersByTime(1000);
     });
     step(1200);
-    expect(container.textContent).toContain('Quiet in this view');
+    expect(container.textContent).toContain('Airport map');
+    expect(
+      container.querySelectorAll('.regional-inset [data-aircraft]'),
+    ).toHaveLength(6);
     expect(container.textContent).toContain('+6 OUTSIDE VIEW');
     expect(container.textContent).toContain('FEATURED · OUTSIDE VIEW');
   });
