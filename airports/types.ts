@@ -22,6 +22,17 @@ export interface AirportMap {
     width: number;
     height: number;
   };
+  /** Optional wider artwork centered on the close-up, in the same projection and pixel units. */
+  overview?: {
+    width: number;
+    height: number;
+    day: string;
+    night: string;
+    credits: string;
+    /** Centered higher-resolution part of the same painted overview, in map units. */
+    detail?: { width: number; height: number; day: string; night: string };
+    places: { label: string; lon: number; lat: number }[];
+  };
   stationaryAnchors: Point[];
   runways: {
     name: string;

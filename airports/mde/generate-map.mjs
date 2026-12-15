@@ -5,19 +5,12 @@ const root = new URL('../../', import.meta.url);
 const { ways } = JSON.parse(
   readFileSync(new URL('public/data/mde-map.json', root), 'utf8'),
 );
-const origin = { lon: -75.425, lat: 6.1645 };
-const projection = {
-  a: 0.6,
-  b: 0.8,
-  c: 0.52,
-  d: -0.39,
-  scale: 0.38,
-  width: 1672,
-  height: 941,
-};
+const { origin, referenceLatitude, projection, overview } = JSON.parse(
+  readFileSync(new URL('./map-geography.json', import.meta.url), 'utf8'),
+);
 const project = ([lon, lat]) => {
   const east =
-    (lon - origin.lon) * 111320 * Math.cos((6.164461 * Math.PI) / 180);
+    (lon - origin.lon) * 111320 * Math.cos((referenceLatitude * Math.PI) / 180);
   const north = (lat - origin.lat) * 111320;
   return [
     836 + (projection.a * east + projection.b * north) * projection.scale,
@@ -102,6 +95,7 @@ const map = {
   height: 941,
   origin,
   projection,
+  overview,
   stationaryAnchors: [
     [0, 0],
     [1672, 0],

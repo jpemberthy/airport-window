@@ -32,7 +32,7 @@ docker compose -p airport-window-mde start     # start the same MDE build again
 
 Ten original Rionegro-inspired illustrations: approach, landing, taxi, takeoff and climb, each by day and night. Free live positions, SKRG weather, local daylight, nearby mode, globe and synthesized ambience use the existing application. No runtime-core changes are required.
 
-The separate **airport map** aligns reported aircraft with runway 01/19, the parallel taxiway, apron and curved terminal. It has matching day/night artwork and the existing weather effects. Traffic outside the current view is counted separately; sparse ground reception may leave the map quiet even when aircraft are reported in the wider region. The ten flight scenes remain available as before.
+The map opens wide enough to see the 20-nautical-mile traffic area, including Rionegro and the Medellín valley. **Zoom in** opens the runway illustration and **Zoom out** returns to the wider area. The close-up aligns reported aircraft with runway 01/19, the parallel taxiway, apron and curved terminal. It has matching day/night artwork and the existing weather effects. Traffic outside the current view is counted separately; sparse ground reception may leave the map quiet even when aircraft are reported in the wider region. The ten flight scenes remain available as before.
 
 There is **no tower stream** configured, so its controls stay hidden. Paid Flightradar24 enrichment remains off by default. The guide in [PORTING.md](../../PORTING.md#optional-features) describes how an operator can add those optional features later.
 

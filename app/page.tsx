@@ -1472,6 +1472,19 @@ export default function Home() {
                 OpenStreetMap contributors
               </a>
               .
+              {airport.map?.overview && (
+                <>
+                  {' '}
+                  <a
+                    href={airport.map.overview.credits}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Terrain and land cover credits
+                  </a>
+                  .
+                </>
+              )}
             </p>
           )}
           <p className="modal-note">

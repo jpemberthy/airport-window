@@ -167,14 +167,41 @@ export function harborHeading(lon: number, lat: number, heading: number) {
   );
   return ((Math.atan2(b[0] - a[0], a[1] - b[1]) * 180) / Math.PI + 360) % 360;
 }
-export function harborFrame(width: number, height: number) {
-  const scale = Math.max(width / HARBOR_WIDTH, height / HARBOR_HEIGHT);
+const overview = map?.overview;
+const areaCenter = projectHarbor(airport.center.lon, airport.center.lat);
+// Project the feed circle's bounding box through the same affine transform as the artwork.
+const radiusMeters = airport.radiusNm * 1852;
+const p = map?.projection;
+const areaRadiusX =
+  p && (radiusMeters * p.scale * Math.hypot(p.a, p.b) * HARBOR_WIDTH) / p.width;
+const areaRadiusY =
+  p &&
+  (radiusMeters * p.scale * Math.hypot(p.c, p.d) * HARBOR_HEIGHT) / p.height;
+
+export function harborFrame(width: number, height: number, wide = false) {
+  const wideMap = wide ? overview : undefined;
+  const boundsWidth = wideMap?.width ?? HARBOR_WIDTH;
+  const boundsHeight = wideMap?.height ?? HARBOR_HEIGHT;
+  // Leave space for labels and the TV controls at both edges of the feed.
+  const scale =
+    wideMap && areaRadiusX && areaRadiusY
+      ? Math.min(width / (2.25 * areaRadiusX), height / (2.75 * areaRadiusY))
+      : Math.max(width / HARBOR_WIDTH, height / HARBOR_HEIGHT);
   return {
     scale,
-    x: (width - HARBOR_WIDTH * scale) / 2,
-    y: (height - HARBOR_HEIGHT * scale) * 0.53,
+    x: wideMap
+      ? width / 2 - areaCenter[0] * scale
+      : (width - HARBOR_WIDTH * scale) / 2,
+    y: wideMap
+      ? height / 2 - areaCenter[1] * scale
+      : (height - HARBOR_HEIGHT * scale) * 0.53,
     width,
     height,
+    wide: Boolean(wideMap),
+    left: (HARBOR_WIDTH - boundsWidth) / 2,
+    top: (HARBOR_HEIGHT - boundsHeight) / 2,
+    boundsWidth,
+    boundsHeight,
   };
 }
 export type HarborFrame = ReturnType<typeof harborFrame>;
@@ -215,10 +242,10 @@ export function harborView(
     const x = frame.x + point[0] * frame.scale,
       y = frame.y + point[1] * frame.scale;
     const inView =
-      point[0] >= 0 &&
-      point[0] <= HARBOR_WIDTH &&
-      point[1] >= 0 &&
-      point[1] <= HARBOR_HEIGHT &&
+      point[0] >= frame.left &&
+      point[0] <= frame.left + frame.boundsWidth &&
+      point[1] >= frame.top &&
+      point[1] <= frame.top + frame.boundsHeight &&
       x >= 0 &&
       x <= frame.width &&
       y >= 0 &&

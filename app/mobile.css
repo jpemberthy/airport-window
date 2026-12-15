@@ -41,6 +41,7 @@
     margin: 0 auto;
   }
   .phone-header h1 {
+    min-width: 0;
     display: flex;
     align-items: center;
     margin: 0;
@@ -53,6 +54,11 @@
     margin-right: 7px;
     font-size: 25px;
     font-weight: 400;
+  }
+  .phone-wordmark {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .phone-period {
     color: #e8a0d5;

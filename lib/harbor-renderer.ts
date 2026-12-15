@@ -103,7 +103,10 @@ export function drawHarbor(
   for (const plane of ordered) {
     const { x, y, kind, flight } = plane;
     const focused = plane.id === focusedId;
-    const worldWidth = HARBOR_WIDTH * frame.scale;
+    // Keep aircraft legible when many miles of terrain fit on one screen.
+    const worldWidth = frame.wide
+      ? Math.max(570, Math.min(w, h))
+      : HARBOR_WIDTH * frame.scale;
     const size = Math.round(
       worldWidth * (focused ? 0.043 : kind === 'ground' ? 0.019 : 0.034),
     );

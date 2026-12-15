@@ -89,7 +89,7 @@ for (const pack of [aep, mde])
           const p = m.projectHarbor(...way.coordinates[i]);
           expect(
             Math.hypot(p[0] - lane.points[i][0], p[1] - lane.points[i][1]),
-        ).toBeLessThan(0.01);
+          ).toBeLessThan(0.01);
         }
       }
     });
@@ -153,3 +153,29 @@ for (const pack of [aep, mde])
       expect(view.aircraft.find((p) => p.id === 'outside')?.inView).toBe(false);
     });
   });
+
+it('keeps the full MDE traffic radius in the wide frame on phone and TV', async () => {
+  const m = await selected(mde);
+  const tracks = new Map<string, TrackHistory>();
+  for (let heading = 0; heading < 360; heading += 10) {
+    const a = (heading * Math.PI) / 180;
+    const current = flight(
+      mde.center.lon +
+        (Math.sin(a) * 20) / (60 * Math.cos((mde.center.lat * Math.PI) / 180)),
+      mde.center.lat + (Math.cos(a) * 20) / 60,
+      10000,
+    );
+    current.id = heading.toString();
+    tracks.set(current.id, { current, previous: null });
+  }
+  for (const [w, h] of [
+    [320, 740],
+    [390, 844],
+    [1440, 900],
+    [2560, 1080],
+  ]) {
+    const wide = m.harborView(tracks, now, m.harborFrame(w, h, true), true);
+    expect(wide.total).toBe(tracks.size);
+    expect(m.harborView(tracks, now, m.harborFrame(w, h), true).total).toBe(0);
+  }
+});
